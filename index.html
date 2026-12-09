@@ -455,34 +455,26 @@
 
     <!-- ==================== TAB 2: CUACA RUTE PERJALANAN BERBASIS ETA ==================== -->
     <section id="tabContentRute" class="hidden flex-1 flex flex-col min-h-0 px-3 pb-3">
-      <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/70 space-y-2.5 mb-2.5">
-        <!-- Origin, Optional Via & Destination -->
+      <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/70 space-y-2.5 mb-3">
+        <!-- Origin & Destination -->
         <div class="flex items-center gap-2">
-          <div class="flex flex-col items-center gap-0.5 pt-2">
+          <div class="flex flex-col items-center gap-1 pt-1">
             <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 ring-4 ring-emerald-500/20"></span>
-            <span class="w-0.5 h-5 bg-slate-300 dark:bg-slate-600 rounded-full"></span>
-            <span class="w-2 h-2 rounded-full bg-amber-500 ring-2 ring-amber-500/25"></span>
-            <span class="w-0.5 h-5 bg-slate-300 dark:bg-slate-600 rounded-full"></span>
+            <span class="w-0.5 h-7 bg-slate-300 dark:bg-slate-600 rounded-full"></span>
             <span class="w-2.5 h-2.5 rounded-full bg-rose-500 ring-4 ring-rose-500/20"></span>
           </div>
 
-          <div class="flex-1 space-y-1.5">
+          <div class="flex-1 space-y-2">
             <div>
               <label for="routeOrigin" class="block text-[10px] font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-0.5">Titik Berangkat</label>
               <select id="routeOrigin"
-                class="w-full text-xs font-semibold rounded-xl px-2.5 py-1.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer">
-              </select>
-            </div>
-            <div>
-              <label for="routeVia" class="block text-[10px] font-semibold uppercase tracking-wider text-amber-700 dark:text-amber-300 mb-0.5">Lewat / Via (Opsional)</label>
-              <select id="routeVia"
-                class="w-full text-xs font-semibold rounded-xl px-2.5 py-1.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500 cursor-pointer">
+                class="w-full text-xs font-semibold rounded-xl px-2.5 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer">
               </select>
             </div>
             <div>
               <label for="routeDest" class="block text-[10px] font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-0.5">Tujuan Perjalanan</label>
               <select id="routeDest"
-                class="w-full text-xs font-semibold rounded-xl px-2.5 py-1.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer">
+                class="w-full text-xs font-semibold rounded-xl px-2.5 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer">
               </select>
             </div>
           </div>
@@ -493,23 +485,45 @@
           </button>
         </div>
 
-        <!-- Mode Jalan Tol vs Hindari Tol (Arteri/Motor) -->
-        <div class="pt-1 border-t border-slate-200/75 dark:border-slate-700/70">
-          <div class="flex items-center justify-between mb-1">
-            <span class="text-[10px] font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300">Mode Jalur &amp; ETA (+10%)</span>
+        <!-- Mode Kendaraan (Mobil vs Motor) & Opsi Jalan Tol -->
+        <div class="pt-1.5 border-t border-slate-200/75 dark:border-slate-700/70 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300">Kendaraan &amp; ETA (+10%)</span>
             <span class="text-[10px] font-mono text-slate-500 dark:text-slate-400">Hingga 3 alternatif</span>
           </div>
           <div class="grid grid-cols-2 gap-1 p-0.5 rounded-xl bg-slate-200/75 dark:bg-slate-900/80">
-            <button type="button" data-routemode="toll" aria-pressed="true"
-              class="routemode-btn flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-lg text-[11px] font-bold bg-white dark:bg-slate-700 text-sky-700 dark:text-sky-300 shadow-sm transition cursor-pointer">
-              <i data-lucide="car" class="w-3.5 h-3.5"></i>
-              <span>Lewat Tol (Mobil)</span>
+            <button type="button" data-vehicle="car" aria-pressed="true"
+              class="vehicle-btn flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-lg text-xs font-bold bg-white dark:bg-slate-700 text-sky-700 dark:text-sky-300 shadow-sm transition cursor-pointer">
+              <i data-lucide="car" class="w-4 h-4"></i>
+              <span>Mobil</span>
             </button>
-            <button type="button" data-routemode="avoid_toll" aria-pressed="false"
-              class="routemode-btn flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-lg text-[11px] font-semibold text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition cursor-pointer">
-              <i data-lucide="bike" class="w-3.5 h-3.5"></i>
-              <span>Hindari Tol (Arteri)</span>
+            <button type="button" data-vehicle="motorcycle" aria-pressed="false"
+              class="vehicle-btn flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-lg text-xs font-semibold text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition cursor-pointer">
+              <!-- Ikon Sepeda Motor -->
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="5.5" cy="17.5" r="3.5"/>
+                <circle cx="18.5" cy="17.5" r="3.5"/>
+                <path d="M15 6h3l2 5.5"/>
+                <path d="M5.5 17.5 9 11h5l2 3.5h2.5"/>
+                <path d="M9 11 7.5 8H5"/>
+              </svg>
+              <span>Motor</span>
             </button>
+          </div>
+
+          <!-- Sub-opsi Mobil: Checkbox Hindari Jalan Tol -->
+          <div id="carTollOptionRow" class="flex items-center justify-between px-2.5 py-1.5 rounded-xl bg-white/90 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-700/70">
+            <label for="toggleAvoidToll" class="flex items-center gap-2 text-xs font-semibold text-slate-700 dark:text-slate-200 cursor-pointer select-none">
+              <input id="toggleAvoidToll" type="checkbox" class="accent-sky-600 w-3.5 h-3.5 rounded cursor-pointer" />
+              <span>Hindari jalan tol</span>
+            </label>
+            <span id="carTollBadgeHint" class="text-[10px] font-semibold text-sky-700 dark:text-sky-300">Via Tol &amp; Alternatif</span>
+          </div>
+
+          <!-- Sub-info Motor: Otomatis Jalur Non-Tol -->
+          <div id="motorTollInfoRow" class="hidden items-center justify-between px-2.5 py-1.5 rounded-xl bg-amber-50/85 dark:bg-amber-950/35 border border-amber-200/80 dark:border-amber-800/50 text-[11px] text-amber-900 dark:text-amber-200">
+            <span class="font-semibold">Otomatis jalur non-tol / arteri</span>
+            <span class="font-mono text-[10px] font-bold uppercase">Non-Tol</span>
           </div>
         </div>
 
@@ -527,22 +541,15 @@
             class="w-full text-xs font-mono font-semibold rounded-xl px-2.5 py-1.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer" />
         </div>
 
-        <!-- Quick Presets -->
-        <div class="flex flex-wrap gap-1 pt-0.5">
-          <button type="button" data-preset="kota-surabaya,,kab-banyuwangi" class="preset-route-btn px-2 py-1 rounded-lg text-[10px] font-semibold bg-sky-100/85 dark:bg-sky-500/20 text-sky-800 dark:text-sky-300 hover:bg-sky-200/85 dark:hover:bg-sky-500/30 transition cursor-pointer">Surabaya → Banyuwangi</button>
-          <button type="button" data-preset="kota-surabaya,kota-madiun,kab-pacitan" class="preset-route-btn px-2 py-1 rounded-lg text-[10px] font-semibold bg-amber-100/85 dark:bg-amber-500/20 text-amber-800 dark:text-amber-300 hover:bg-amber-200/85 transition cursor-pointer">Surabaya → Pacitan (Via Madiun)</button>
-          <button type="button" data-preset="kota-surabaya,,kota-malang" class="preset-route-btn px-2 py-1 rounded-lg text-[10px] font-semibold bg-slate-200/80 dark:bg-slate-700/80 text-slate-800 dark:text-slate-200 hover:bg-slate-300/80 transition cursor-pointer">Surabaya → Malang</button>
-        </div>
-
         <!-- Action Buttons -->
         <div class="flex items-center gap-2 pt-0.5">
           <button id="btnAnalyzeRoute" type="button"
-            class="flex-1 flex items-center justify-center gap-2 py-2 px-3 rounded-xl text-xs font-bold bg-sky-600 hover:bg-sky-700 text-white shadow-sm transition cursor-pointer">
+            class="flex-1 flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs font-bold bg-sky-600 hover:bg-sky-700 text-white shadow-sm transition cursor-pointer">
             <i data-lucide="route" class="w-4 h-4"></i>
             <span>Analisis Cuaca Rute (ETA)</span>
           </button>
           <button id="btnClearRoute" type="button" title="Hapus rute dari peta"
-            class="hidden p-2 rounded-xl bg-slate-200/80 dark:bg-slate-700 text-slate-700 dark:text-slate-200 hover:bg-rose-100 hover:text-rose-600 dark:hover:bg-rose-900/50 dark:hover:text-rose-300 transition cursor-pointer">
+            class="hidden p-2.5 rounded-xl bg-slate-200/80 dark:bg-slate-700 text-slate-700 dark:text-slate-200 hover:bg-rose-100 hover:text-rose-600 dark:hover:bg-rose-900/50 dark:hover:text-rose-300 transition cursor-pointer">
             <i data-lucide="x" class="w-4 h-4"></i>
           </button>
         </div>
@@ -605,7 +612,7 @@
 
       <!-- Attribution Footer -->
       <p class="pt-2 mt-1 border-t border-slate-200/75 dark:border-slate-800 text-[10px] text-slate-600 dark:text-slate-300 leading-tight">
-        100% Real-Time: <strong>BMKG</strong>, <strong>USGS</strong>, <strong>GDACS</strong>, &amp; <strong>Deteksi Cuaca Ekstrem Open-Meteo</strong>.
+        100% Real-Time: <strong>BMKG Nowcast &amp; TEWS</strong>, <strong>USGS</strong>, <strong>GDACS</strong>, &amp; <strong>Open-Meteo</strong>.
       </p>
     </section>
   </aside>
@@ -651,10 +658,6 @@
           <label class="flex items-center justify-between text-xs font-medium text-slate-700 dark:text-slate-200 cursor-pointer">
             <span class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-sky-500"></span>Cuaca 38 Kabupaten/Kota</span>
             <input id="toggleLayerCities" type="checkbox" checked class="accent-sky-600 w-4 h-4 rounded cursor-pointer" />
-          </label>
-          <label class="flex items-center justify-between text-xs font-medium text-slate-700 dark:text-slate-200 cursor-pointer">
-            <span class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-indigo-500"></span>Zona Curah Hujan Live</span>
-            <input id="toggleLayerRadar" type="checkbox" checked class="accent-sky-600 w-4 h-4 rounded cursor-pointer" />
           </label>
           <label class="flex items-center justify-between text-xs font-medium text-slate-700 dark:text-slate-200 cursor-pointer">
             <span class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>Peringatan Dini Jatim</span>
@@ -858,12 +861,13 @@
 
     const liveWeatherByCity = new Map();
     let liveSeismicDisasters = [];
+    let liveBmkgWeatherAlerts = [];
     let liveExtremeWeatherAlerts = [];
     const seenAlertIds = new Set();
 
     function getAllActiveAlerts() {
       const severityRank = { Awas: 0, Siaga: 1, Waspada: 2 };
-      return [...liveSeismicDisasters, ...liveExtremeWeatherAlerts].sort((a, b) => {
+      return [...liveSeismicDisasters, ...liveBmkgWeatherAlerts, ...liveExtremeWeatherAlerts].sort((a, b) => {
         const diff = (severityRank[a.severity] ?? 9) - (severityRank[b.severity] ?? 9);
         if (diff !== 0) return diff;
         return (b.timestampMs || 0) - (a.timestampMs || 0);
@@ -881,7 +885,8 @@
       weatherFilter: 'all',
       disasterFilter: 'all',
       disasterSourceFilter: 'all',
-      routeMode: 'toll', // 'toll' (Lewat Tol / Mobil) | 'avoid_toll' (Hindari Tol / Arteri)
+      vehicleType: 'car', // 'car' (Mobil) | 'motorcycle' (Motor)
+      avoidToll: false,
       weatherStatus: 'loading',
       weatherUpdatedAt: null,
       disasterSyncStatus: { bmkg: 'loading', usgs: 'loading', gdacs: 'loading', meteo: 'loading' },
@@ -894,13 +899,12 @@
       layers: {
         boundaries: true,
         cities: true,
-        radar: true,
         disasters: true,
         route: true,
         jatimBox: false
       },
       selectedCityId: null,
-      activeRoute: null, // menyimpan opsi rute aktif + seluruh daftar alternatives
+      activeRoute: null,
       autoSync: {
         enabled: true,
         ecoMode: true,
@@ -927,7 +931,7 @@
     };
 
     // =========================================================================
-    // 3. HELPER CUACA, GEOGRAFI, WAKTU WIB (TITIK DUA ':') & KEAMANAN TEKS
+    // 3. HELPER CUACA, GEOGRAFI, WAKTU WIB & KEAMANAN TEKS
     // =========================================================================
     function escapeHtml(str) {
       return String(str ?? '')
@@ -981,15 +985,15 @@
 
     function getWeatherSvg(category, size = 16) {
       if (category === 'clear') {
-        return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>`;
+        return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>`;
       }
       if (category === 'cloudy') {
-        return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>`;
+        return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>`;
       }
       if (category === 'rain') {
-        return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M16 14v6"/><path d="M8 14v6"/><path d="M12 16v6"/></svg>`;
+        return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M16 14v6"/><path d="M8 14v6"/><path d="M12 16v6"/></svg>`;
       }
-      return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0"><path d="M6 16.326A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 .5 8.973"/><path d="m13 12-3 5h4l-3 5"/></svg>`;
+      return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16.326A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 .5 8.973"/><path d="m13 12-3 5h4l-3 5"/></svg>`;
     }
 
     function getWindDirectionLabel(deg) {
@@ -1085,7 +1089,7 @@
       return { city: nearest, distanceKm: minDist };
     }
 
-    // Format jam HH:MM selalu memakai titik dua ':' (bukan titik '.' bawaan locale id-ID)
+    // Format jam HH:MM dengan titik dua (:) sesuai zona waktu WIB
     function formatWibTimeHHMM(dateObj) {
       const parts = new Intl.DateTimeFormat('en-GB', {
         timeZone: 'Asia/Jakarta',
@@ -1093,10 +1097,9 @@
         minute: '2-digit',
         hour12: false
       }).formatToParts(dateObj);
-      const hhRaw = parts.find((p) => p.type === 'hour')?.value || '00';
+      const hh = parts.find((p) => p.type === 'hour')?.value || '00';
       const mm = parts.find((p) => p.type === 'minute')?.value || '00';
-      const hh = hhRaw === '24' ? '00' : hhRaw;
-      return `${hh}:${mm}`;
+      return `${hh === '24' ? '00' : hh}:${mm}`;
     }
 
     function formatWibClock(dateObj) {
@@ -1104,17 +1107,17 @@
     }
 
     function formatWibDateTime(dateObj) {
-      const dayMonth = new Intl.DateTimeFormat('id-ID', {
+      const dPart = new Intl.DateTimeFormat('id-ID', {
         timeZone: 'Asia/Jakarta',
         day: '2-digit',
         month: 'short'
       }).format(dateObj);
-      return `${dayMonth}, ${formatWibTimeHHMM(dateObj)} WIB`;
+      return `${dPart} ${formatWibTimeHHMM(dateObj)} WIB`;
     }
 
-    function formatDurationShort(sec) {
-      const hrs = Math.floor(sec / 3600);
-      const mins = Math.round((sec % 3600) / 60);
+    function formatDurationShort(durationSec) {
+      const hrs = Math.floor(durationSec / 3600);
+      const mins = Math.round((durationSec % 3600) / 60);
       return hrs > 0 ? `${hrs} j ${mins} mnt` : `${mins} mnt`;
     }
 
@@ -1177,7 +1180,7 @@
     }
 
     // =========================================================================
-    // 4. INISIALISASI PETA LEAFLET & MULTI-BASEMAP (DEFAULT: TOPOGRAFI)
+    // 4. INISIALISASI PETA LEAFLET & MULTI-BASEMAP (ESRI ARCGIS)
     // =========================================================================
     const JATIM_CENTER = [-7.65, 112.55];
     const JATIM_ZOOM = 8;
@@ -1212,7 +1215,6 @@
     let map;
     const layerGroups = {
       boundaries: L.layerGroup(),
-      radar: L.layerGroup(),
       route: L.layerGroup(),
       cities: L.layerGroup(),
       disasters: L.layerGroup(),
@@ -1233,7 +1235,6 @@
       setBasemap('topo');
 
       layerGroups.boundaries.addTo(map);
-      layerGroups.radar.addTo(map);
       layerGroups.route.addTo(map);
       layerGroups.cities.addTo(map);
       layerGroups.disasters.addTo(map);
@@ -1353,7 +1354,7 @@
         .replace(/^kota\s+/i, '')
         .trim();
 
-      let exact = EAST_JAVA_CITIES.find((c) => {
+      const exact = EAST_JAVA_CITIES.find((c) => {
         const cClean = c.name.toLowerCase().replace(/^kab\.?\s+/, '').replace(/^kota\s+/, '').trim();
         return cClean === cleaned && (isKota ? c.type === 'kota' : c.type === 'kab');
       });
@@ -1381,21 +1382,21 @@
           const matchedCity = matchCityFromFeatureProps(feature.properties);
           const isSelected = matchedCity && matchedCity.id === state.selectedCityId;
           let fillColor = isDarkVisual ? '#1e293b' : '#94a3b8';
-          let fillOpacity = 0.06;
+          let fillOpacity = 0.08;
 
           if (matchedCity) {
             const reading = getCityReading(matchedCity);
             if (reading.loaded) {
               const meta = getWeatherMeta(reading.category);
               fillColor = meta.hex;
-              fillOpacity = isSelected ? 0.25 : 0.09;
+              fillOpacity = isSelected ? 0.28 : 0.11;
             }
           }
 
           return {
             color: isSelected ? '#0284c7' : strokeColor,
-            weight: isSelected ? 2.6 : 1.35,
-            opacity: isSelected ? 1 : 0.8,
+            weight: isSelected ? 2.6 : 1.45,
+            opacity: isSelected ? 1 : 0.85,
             dashArray: isSelected ? null : '4, 3',
             fillColor,
             fillOpacity
@@ -1407,7 +1408,7 @@
           const matchedCity = matchCityFromFeatureProps(props);
 
           layer.on('mouseover', () => {
-            layer.setStyle({ weight: 2.5, opacity: 1, fillOpacity: 0.22 });
+            layer.setStyle({ weight: 2.5, opacity: 1, fillOpacity: 0.24 });
             if (matchedCity) {
               const r = getCityReading(matchedCity);
               const tip = r.loaded
@@ -1584,7 +1585,7 @@
     }
 
     // =========================================================================
-    // 7. FETCH DATA KEBENCANAAN LIVE (BMKG + USGS + GDACS — KETAT JAWA TIMUR)
+    // 7. FETCH DATA KEBENCANAAN & PERINGATAN DINI CUACA BMKG (KHUSUS JATIM)
     // =========================================================================
     async function fetchWithCorsFallback(url, asText = false) {
       const attempts = [
@@ -1680,8 +1681,151 @@
         }
       }));
 
-      state.disasterSyncStatus.bmkg = anySuccess ? 'ok' : 'error';
-      return collected;
+      return { items: collected, ok: anySuccess };
+    }
+
+    // Parse poligon CAP XML ("lat,lng lat,lng ...") menjadi array [lat, lng] + titik pusat
+    function parseCapPolygon(polyStr) {
+      if (!polyStr) return null;
+      const pairs = String(polyStr).trim().split(/\s+/).map((pair) => {
+        const [latS, lngS] = pair.split(',').map(Number);
+        if (isNaN(latS) || isNaN(lngS)) return null;
+        return [latS, lngS];
+      }).filter(Boolean);
+
+      if (pairs.length < 3) return null;
+      const latSum = pairs.reduce((acc, p) => acc + p[0], 0);
+      const lngSum = pairs.reduce((acc, p) => acc + p[1], 0);
+      return {
+        latlngs: pairs,
+        center: { lat: latSum / pairs.length, lng: lngSum / pairs.length }
+      };
+    }
+
+    function matchCitiesFromAreaDesc(areaDesc) {
+      const text = String(areaDesc || '').toLowerCase();
+      if (!text) return [];
+      return EAST_JAVA_CITIES.filter((c) => {
+        const clean = c.name.toLowerCase().replace(/^kab\.?\s+/, '').replace(/^kota\s+/, '').trim();
+        return text.includes(clean);
+      });
+    }
+
+    // Peringatan Dini Cuaca Terbuka BMKG (RSS + CAP XML, Filter Khusus Jawa Timur)
+    async function fetchBmkgNowcastEastJava() {
+      const rssUrl = 'https://www.bmkg.go.id/alerts/nowcast/id';
+      const collected = [];
+
+      try {
+        const rssText = await fetchWithCorsFallback(rssUrl, true);
+        const parser = new DOMParser();
+        const rssDoc = parser.parseFromString(rssText, 'text/xml');
+        const items = Array.from(rssDoc.querySelectorAll('item'));
+
+        const jatimItems = items.filter((item) => {
+          const title = (item.querySelector('title')?.textContent || '').toLowerCase();
+          const desc = (item.querySelector('description')?.textContent || '').toLowerCase();
+          const link = (item.querySelector('link')?.textContent || '').toLowerCase();
+          return (
+            title.includes('jawa timur') ||
+            title.includes('east java') ||
+            desc.includes('jawa timur') ||
+            /\/35[_-]/.test(link)
+          );
+        });
+
+        for (const item of jatimItems.slice(0, 6)) {
+          const link = (item.querySelector('link')?.textContent || '').trim();
+          const rssTitle = (item.querySelector('title')?.textContent || 'Peringatan Dini Cuaca BMKG').trim();
+          const rssDesc = (item.querySelector('description')?.textContent || '').trim();
+          const pubDateStr = (item.querySelector('pubDate')?.textContent || '').trim();
+
+          let capInfo = null;
+          if (link && link.endsWith('.xml')) {
+            try {
+              const capText = await fetchWithCorsFallback(link, true);
+              const capDoc = parser.parseFromString(capText, 'text/xml');
+              const infoNodes = Array.from(capDoc.querySelectorAll('info'));
+              capInfo = infoNodes.find((n) => (n.querySelector('language')?.textContent || '').toLowerCase().startsWith('id')) || infoNodes[0] || null;
+            } catch (e) {
+              // gunakan data RSS jika CAP detail gagal diambil
+            }
+          }
+
+          const headline = (capInfo?.querySelector('headline')?.textContent || rssTitle).trim();
+          const eventName = (capInfo?.querySelector('event')?.textContent || 'Cuaca Ekstrem').trim();
+          const description = (capInfo?.querySelector('description')?.textContent || rssDesc).trim();
+          const instruction = (capInfo?.querySelector('instruction')?.textContent || '').trim();
+          const webUrl = (capInfo?.querySelector('web')?.textContent || 'https://data.bmkg.go.id/peringatan-dini-cuaca/').trim();
+          const effectiveStr = capInfo?.querySelector('effective')?.textContent || pubDateStr;
+          const expiresStr = capInfo?.querySelector('expires')?.textContent || '';
+
+          const effectiveMs = effectiveStr ? new Date(effectiveStr).getTime() : Date.now();
+          const expiresMs = expiresStr ? new Date(expiresStr).getTime() : 0;
+
+          if (expiresMs && !isNaN(expiresMs) && expiresMs < Date.now()) {
+            continue;
+          }
+
+          const sevRaw = `${capInfo?.querySelector('severity')?.textContent || ''} ${headline} ${description}`.toLowerCase();
+          let severity = 'Siaga';
+          if (sevRaw.includes('extreme') || sevRaw.includes('awas') || sevRaw.includes('merah')) severity = 'Awas';
+          else if (sevRaw.includes('moderate') || sevRaw.includes('minor') || sevRaw.includes('waspada')) severity = 'Waspada';
+
+          const areaNodes = capInfo ? Array.from(capInfo.querySelectorAll('area')) : [];
+          let polyData = null;
+          const areaNames = [];
+
+          areaNodes.forEach((aNode) => {
+            const aDesc = (aNode.querySelector('areaDesc')?.textContent || '').trim();
+            if (aDesc) areaNames.push(aDesc);
+            if (!polyData) {
+              const polyStr = aNode.querySelector('polygon')?.textContent;
+              polyData = parseCapPolygon(polyStr);
+            }
+          });
+
+          const combinedAreaDesc = areaNames.join(', ') || description;
+          const matchedCities = matchCitiesFromAreaDesc(combinedAreaDesc);
+
+          let lat = -7.65;
+          let lng = 112.55;
+          if (polyData && isStrictlyInEastJavaRadius(polyData.center.lat, polyData.center.lng)) {
+            lat = polyData.center.lat;
+            lng = polyData.center.lng;
+          } else if (matchedCities.length > 0) {
+            lat = matchedCities.reduce((s, c) => s + c.lat, 0) / matchedCities.length;
+            lng = matchedCities.reduce((s, c) => s + c.lng, 0) / matchedCities.length;
+          }
+
+          const id = `bmkg-nowcast-${link || effectiveMs}-${headline.slice(0, 24)}`;
+          collected.push({
+            id,
+            source: 'BMKG Nowcast',
+            category: 'weather',
+            severity,
+            title: headline,
+            location: areaNames.slice(0, 3).join(', ') || 'Provinsi Jawa Timur',
+            lat,
+            lng,
+            radiusKm: 28,
+            polygonLatLngs: polyData ? polyData.latlngs : null,
+            timestampMs: isNaN(effectiveMs) ? Date.now() : effectiveMs,
+            timeLabel: expiresMs
+              ? `Berlaku s/d ${formatWibClock(new Date(expiresMs))}`
+              : formatWibDateTime(new Date(isNaN(effectiveMs) ? Date.now() : effectiveMs)),
+            summary: description || `${eventName} berpotensi terjadi di wilayah Jawa Timur.`,
+            advice: instruction || 'Waspadai hujan intensitas sedang-lebat yang dapat disertai kilat/petir dan angin kencang.',
+            externalUrl: webUrl,
+            metrics: { event: eventName }
+          });
+        }
+
+        return { items: collected, ok: true };
+      } catch (err) {
+        console.warn('BMKG Nowcast RSS/CAP error:', err);
+        return { items: [], ok: false };
+      }
     }
 
     async function fetchUsgsEastJava() {
@@ -1809,15 +1953,22 @@
       if (icon) icon.classList.add('animate-spin');
 
       try {
-        const [bmkg, usgs, gdacs] = await Promise.all([
+        const [bmkgTewsRes, bmkgNowcastRes, usgs, gdacs] = await Promise.all([
           fetchBmkgEastJava(),
+          fetchBmkgNowcastEastJava(),
           fetchUsgsEastJava(),
           fetchGdacsEastJava()
         ]);
 
-        const merged = deduplicateSeismicEvents(bmkg, usgs, gdacs);
-        const newlyDetected = merged.filter((item) => !seenAlertIds.has(item.id));
-        liveSeismicDisasters = merged;
+        state.disasterSyncStatus.bmkg = (bmkgTewsRes.ok || bmkgNowcastRes.ok) ? 'ok' : 'error';
+
+        const mergedSeismic = deduplicateSeismicEvents(bmkgTewsRes.items, usgs, gdacs);
+        const nowcastItems = bmkgNowcastRes.items;
+        const combinedLive = [...mergedSeismic, ...nowcastItems];
+
+        const newlyDetected = combinedLive.filter((item) => !seenAlertIds.has(item.id));
+        liveSeismicDisasters = mergedSeismic;
+        liveBmkgWeatherAlerts = nowcastItems;
 
         state.autoSync.lastDisasterSyncMs = Date.now();
         state.autoSync.nextDisasterSyncMs = Date.now() + state.autoSync.disasterIntervalMin * 60000;
@@ -1825,7 +1976,7 @@
         if (state.autoSync.initialSeismicLoaded && newlyDetected.length > 0) {
           handleNewAlertsDetected(newlyDetected);
         } else {
-          merged.forEach((item) => seenAlertIds.add(item.id));
+          combinedLive.forEach((item) => seenAlertIds.add(item.id));
         }
         state.autoSync.initialSeismicLoaded = true;
 
@@ -2100,29 +2251,6 @@
       });
     }
 
-    function renderRadarLayer() {
-      layerGroups.radar.clearLayers();
-      if (!state.layers.radar) return;
-
-      EAST_JAVA_CITIES.forEach((city) => {
-        const r = getCityReading(city);
-        if (!r.loaded || r.rain < 0.4) return;
-
-        const isStorm = r.category === 'storm' || r.rain >= 10;
-        const radiusMeters = Math.min(24000, Math.max(9500, 9000 + r.rain * 900));
-        const circle = L.circle([city.lat, city.lng], {
-          radius: radiusMeters,
-          color: isStorm ? '#4f46e5' : '#0ea5e9',
-          weight: 1,
-          opacity: 0.45,
-          fillColor: isStorm ? '#4f46e5' : '#0ea5e9',
-          fillOpacity: isStorm ? 0.24 : 0.16,
-          interactive: false
-        });
-        layerGroups.radar.addLayer(circle);
-      });
-    }
-
     function renderCityMarkersLayer() {
       layerGroups.cities.clearLayers();
       if (!state.layers.cities) return;
@@ -2133,7 +2261,7 @@
 
       const routeCityIds = new Set(
         hasActiveRoute
-          ? [state.activeRoute.origin.id, state.activeRoute.dest.id, state.activeRoute.via?.id].filter(Boolean)
+          ? [state.activeRoute.origin.id, state.activeRoute.dest.id]
           : []
       );
 
@@ -2143,7 +2271,7 @@
         const isRouteCity = routeCityIds.has(city.id);
         const isDimmed = hasActiveRoute && !isRouteCity && !isSelected;
 
-        // Saat rute aktif, sembunyikan label kota lain sementara agar koridor rute super bersih
+        // Saat rute aktif tampil, kota non-rute menyembunyikan label nama & meredup agar koridor rute bersih
         const showName = !isDimmed && (showAllNames || isSelected || PRIMARY_CITY_IDS.has(city.id) || isRouteCity);
         const shortName = city.name.replace(/^Kab\.\s+/, '').replace(/^Kota\s+/, '');
 
@@ -2151,12 +2279,12 @@
           ? 'border-sky-600 ring-2 ring-sky-500/35'
           : 'border-slate-200/95 dark:border-slate-700';
 
+        const dimClass = isDimmed ? 'city-pill-dimmed' : 'hover:scale-105 transition-transform';
         const tempStr = r.loaded ? `${r.temp}°` : '..';
-        const svg = getWeatherSvg(r.category, isDimmed ? 12 : 14);
-        const dimClass = isDimmed ? 'city-pill-dimmed px-1.5 py-0.5 text-[10px]' : 'px-2 py-1 text-[11px] hover:scale-105 transition-transform';
+        const svg = getWeatherSvg(r.category, 14);
 
         const html = `
-          <div class="inline-flex items-center gap-1 rounded-full bg-white/95 dark:bg-slate-900/95 border ${borderClass} shadow-md font-semibold text-slate-900 dark:text-slate-100 whitespace-nowrap cursor-pointer ${dimClass}">
+          <div class="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-white/95 dark:bg-slate-900/95 border ${borderClass} shadow-md text-[11px] font-semibold text-slate-900 dark:text-slate-100 whitespace-nowrap cursor-pointer ${dimClass}">
             ${svg}
             <span class="font-mono font-bold tabular-nums">${tempStr}</span>
             ${showName ? `<span class="text-[10px] font-semibold text-slate-700 dark:text-slate-200 border-l border-slate-200 dark:border-slate-700 pl-1">${escapeHtml(shortName)}</span>` : ''}
@@ -2168,19 +2296,15 @@
             className: 'custom-weather-icon',
             html,
             iconSize: [0, 0],
-            iconAnchor: [22, 13]
+            iconAnchor: [24, 14]
           }),
-          zIndexOffset: isSelected ? 600 : isDimmed ? 20 : isRouteCity ? 250 : showName ? 200 : 100
+          zIndexOffset: isSelected ? 600 : isDimmed ? 40 : showName ? 220 : 120
         });
 
-        // Tooltip tetap tersedia saat di-hover meskipun kota sedang diredupkan
-        if (isDimmed) {
-          const tip = r.loaded
-            ? `<div class="font-semibold">${escapeHtml(city.name)}</div><div class="text-[11px] text-slate-300 font-mono">${r.temp}°C • ${escapeHtml(r.desc)} • ${r.rain} mm/j</div>`
-            : `<div class="font-semibold">${escapeHtml(city.name)}</div>`;
-          marker.bindTooltip(tip, { direction: 'top', className: 'jatim-tooltip', offset: [0, -8] });
-        }
-
+        marker.bindTooltip(
+          `<div class="font-semibold">${escapeHtml(city.name)}</div><div class="text-[11px] text-slate-300 font-mono">${r.loaded ? `${r.temp}°C • ${escapeHtml(r.desc)}` : 'Memuat...'}</div>`,
+          { direction: 'top', className: 'jatim-tooltip' }
+        );
         marker.on('click', () => selectCity(city.id, false));
         layerGroups.cities.addLayer(marker);
       });
@@ -2269,7 +2393,6 @@
     function renderAllWeatherViews() {
       updateKpiStrip();
       renderBoundariesLayer();
-      renderRadarLayer();
       renderCityMarkersLayer();
       renderCityList();
       if (state.dashboardOpen) renderCharts();
@@ -2294,16 +2417,28 @@
         const color = d.severity === 'Awas' ? '#dc2626' : d.severity === 'Siaga' ? '#d97706' : '#0284c7';
         const pulseCls = d.severity === 'Awas' ? 'pulse-red' : d.severity === 'Siaga' ? 'pulse-amber' : 'pulse-sky';
 
-        const zone = L.circle([d.lat, d.lng], {
-          radius: (d.radiusKm || 15) * 1000,
-          color,
-          weight: 1.5,
-          dashArray: '5, 5',
-          fillColor: color,
-          fillOpacity: 0.14,
-          interactive: false
-        });
-        layerGroups.disasters.addLayer(zone);
+        if (Array.isArray(d.polygonLatLngs) && d.polygonLatLngs.length >= 3) {
+          const polyZone = L.polygon(d.polygonLatLngs, {
+            color,
+            weight: 1.8,
+            dashArray: '4, 4',
+            fillColor: color,
+            fillOpacity: 0.16,
+            interactive: false
+          });
+          layerGroups.disasters.addLayer(polyZone);
+        } else {
+          const zone = L.circle([d.lat, d.lng], {
+            radius: (d.radiusKm || 15) * 1000,
+            color,
+            weight: 1.5,
+            dashArray: '5, 5',
+            fillColor: color,
+            fillOpacity: 0.14,
+            interactive: false
+          });
+          layerGroups.disasters.addLayer(zone);
+        }
 
         const iconSvg = d.category === 'weather'
           ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>'
@@ -2471,29 +2606,26 @@
 
     // =========================================================================
     // 12. ANALISIS CUACA RUTE PERJALANAN DINAMIS BERBASIS ETA
-    //     - Hingga 3 Opsi Alternatif OSRM + Garis Abu-Abu Putus-Putus Klikabel
-    //     - Kolom Opsional "Lewat / Via"
-    //     - Mode Lewat Tol (Mobil) vs Hindari Tol (Arteri) + Fallback Otomatis
-    //     - Deteksi Otomatis Ruas Tol & Koreksi Durasi +10%
+    //     - Mesin Utama: Valhalla (auto / motorcycle, use_tolls, alternates)
+    //     - Fallback Otomatis: OSRM (hingga 3 opsi + exclude tol)
+    //     - Mode Kendaraan: Mobil (+ opsi Hindari Tol) & Motor (otomatis Non-Tol)
     //     - Marker Rute Informatif: [Ikon SVG] 19:17 | 27°C • Kondisi
     // =========================================================================
     function populateRouteSelectors() {
       const originSel = document.getElementById('routeOrigin');
-      const viaSel = document.getElementById('routeVia');
       const destSel = document.getElementById('routeDest');
-      if (!originSel || !viaSel || !destSel) return;
+      if (!originSel || !destSel) return;
 
       const sorted = [...EAST_JAVA_CITIES].sort((a, b) => a.name.localeCompare(b.name, 'id'));
       const optionsHtml = sorted.map((c) => `<option value="${c.id}">${escapeHtml(c.name)}</option>`).join('');
       originSel.innerHTML = optionsHtml;
-      viaSel.innerHTML = `<option value="">Langsung (Tanpa Via)</option>${optionsHtml}`;
       destSel.innerHTML = optionsHtml;
 
       originSel.value = 'kota-surabaya';
-      viaSel.value = '';
       destSel.value = 'kab-banyuwangi';
 
       initDepartureTimeInput();
+      updateVehicleAndTollUI();
       renderEmptyRoutePrompt();
     }
 
@@ -2517,15 +2649,32 @@
       return Math.min(maxMs, Math.max(now - 5 * 60000, parsed));
     }
 
-    function setRouteMode(mode) {
-      state.routeMode = mode;
-      document.querySelectorAll('.routemode-btn').forEach((btn) => {
-        const active = btn.dataset.routemode === mode;
+    function updateVehicleAndTollUI() {
+      const isCar = state.vehicleType === 'car';
+      document.querySelectorAll('.vehicle-btn').forEach((btn) => {
+        const active = btn.dataset.vehicle === state.vehicleType;
         btn.setAttribute('aria-pressed', String(active));
         btn.className = active
-          ? 'routemode-btn flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-lg text-[11px] font-bold bg-white dark:bg-slate-700 text-sky-700 dark:text-sky-300 shadow-sm transition cursor-pointer'
-          : 'routemode-btn flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-lg text-[11px] font-semibold text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition cursor-pointer';
+          ? 'vehicle-btn flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-lg text-xs font-bold bg-white dark:bg-slate-700 text-sky-700 dark:text-sky-300 shadow-sm transition cursor-pointer'
+          : 'vehicle-btn flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-lg text-xs font-semibold text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition cursor-pointer';
       });
+
+      const carRow = document.getElementById('carTollOptionRow');
+      const motorRow = document.getElementById('motorTollInfoRow');
+      const carHint = document.getElementById('carTollBadgeHint');
+      const avoidChk = document.getElementById('toggleAvoidToll');
+
+      if (carRow && motorRow) {
+        carRow.classList.toggle('hidden', !isCar);
+        motorRow.classList.toggle('hidden', isCar);
+        motorRow.classList.toggle('flex', !isCar);
+      }
+      if (avoidChk) {
+        avoidChk.checked = state.avoidToll;
+      }
+      if (carHint) {
+        carHint.textContent = state.avoidToll ? 'Mode Non-Tol' : 'Via Tol & Alternatif';
+      }
     }
 
     function renderEmptyRoutePrompt() {
@@ -2538,7 +2687,7 @@
           </div>
           <p class="text-xs font-bold text-slate-900 dark:text-white">Siap Menganalisis Rute &amp; Alternatif ETA</p>
           <p class="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">
-            Pilih kota berangkat, tujuan, titik <strong>Via</strong> (opsional), dan mode <strong>Tol / Arteri</strong>. Sistem mengambil hingga <strong>3 opsi rute OSRM</strong> dengan koreksi waktu tempuh <strong>+10%</strong> lalu membandingkan cuaca ETA di tiap ruas jalan.
+            Pilih titik berangkat, tujuan, dan jenis kendaraan (<strong>Mobil</strong> dengan pilihan tol atau <strong>Motor</strong> otomatis non-tol). Sistem mengambil hingga <strong>3 opsi rute</strong> dengan koreksi waktu tempuh <strong>+10%</strong> lalu membandingkan cuaca ETA di tiap ruas jalan.
           </p>
         </div>`;
       refreshIcons();
@@ -2553,7 +2702,6 @@
       }
       const geomTotal = cumDist[cumDist.length - 1] || totalDistanceKm || 1;
 
-      // Interval ±30–35 km agar marker [SVG] HH:MM | XX°C • Kondisi terbaca rapi
       const targetSegments = Math.min(8, Math.max(2, Math.round(totalDistanceKm / 34)));
       const samples = [];
 
@@ -2587,7 +2735,6 @@
       return samples;
     }
 
-    // Deteksi otomatis ruas jalan tol dari langkah (steps) dan kelas simpang OSRM
     function detectTollStatusFromOsrm(routeObj) {
       let tollStepCount = 0;
       const tollRoadNames = new Set();
@@ -2616,19 +2763,194 @@
       };
     }
 
-    // Permintaan OSRM dengan dukungan hingga 3 alternatif & fallback otomatis mode hindari tol
-    async function fetchOsrmRoutesWithFallback(coordsList, avoidToll) {
+    // Decode polyline terkompresi Valhalla (presisi 6 desimal) ke array [lat, lng]
+    function decodeValhallaPolyline6(encoded) {
+      if (!encoded || typeof encoded !== 'string') return [];
+      let index = 0;
+      const len = encoded.length;
+      let lat = 0;
+      let lng = 0;
+      const coordinates = [];
+
+      while (index < len) {
+        let b;
+        let shift = 0;
+        let result = 0;
+        do {
+          b = encoded.charCodeAt(index++) - 63;
+          result |= (b & 0x1f) << shift;
+          shift += 5;
+        } while (b >= 0x20);
+        const dlat = (result & 1) !== 0 ? ~(result >> 1) : (result >> 1);
+        lat += dlat;
+
+        shift = 0;
+        result = 0;
+        do {
+          b = encoded.charCodeAt(index++) - 63;
+          result |= (b & 0x1f) << shift;
+          shift += 5;
+        } while (b >= 0x20);
+        const dlng = (result & 1) !== 0 ? ~(result >> 1) : (result >> 1);
+        lng += dlng;
+
+        coordinates.push([lat / 1e6, lng / 1e6]);
+      }
+
+      return coordinates;
+    }
+
+    // Ubah respons Valhalla (/route) ke format seragam
+    function normalizeValhallaRoutes(valhallaJson, avoidToll, coordsList) {
+      const primaryTrip = valhallaJson?.trip;
+      if (!primaryTrip || !Array.isArray(primaryTrip.legs)) return [];
+
+      const rawTrips = [primaryTrip];
+      if (Array.isArray(valhallaJson.alternates)) {
+        valhallaJson.alternates.forEach((altEntry) => {
+          if (altEntry?.trip && Array.isArray(altEntry.trip.legs)) {
+            rawTrips.push(altEntry.trip);
+          }
+        });
+      }
+
+      return rawTrips.slice(0, 3).map((trip) => {
+        const latlngs = [];
+        let distanceKm = 0;
+        let durationSec = 0;
+        let hasTollFlag = false;
+        const tollNames = new Set();
+
+        trip.legs.forEach((leg) => {
+          const sum = leg.summary || {};
+          distanceKm += Number(sum.length || 0);
+          durationSec += Number(sum.time || 0);
+          if (sum.has_toll) hasTollFlag = true;
+
+          const legPts = decodeValhallaPolyline6(leg.shape || '');
+          legPts.forEach((pt, idx) => {
+            if (latlngs.length > 0 && idx === 0) {
+              const prev = latlngs[latlngs.length - 1];
+              if (Math.abs(prev[0] - pt[0]) < 1e-6 && Math.abs(prev[1] - pt[1]) < 1e-6) return;
+            }
+            latlngs.push(pt);
+          });
+
+          (leg.maneuvers || []).forEach((m) => {
+            if (m.toll) hasTollFlag = true;
+            const streetNames = Array.isArray(m.street_names) ? m.street_names : [];
+            streetNames.forEach((sn) => {
+              if (/\btol\b|jalan\s+tol/i.test(String(sn))) tollNames.add(String(sn));
+            });
+          });
+        });
+
+        if (distanceKm <= 0 && latlngs.length > 1) {
+          for (let i = 1; i < latlngs.length; i++) {
+            distanceKm += haversineKm(latlngs[i - 1][0], latlngs[i - 1][1], latlngs[i][0], latlngs[i][1]);
+          }
+        }
+        if (durationSec <= 0 && distanceKm > 0) {
+          durationSec = (distanceKm / (avoidToll ? 45 : 58)) * 3600;
+        }
+
+        const isToll = Boolean(hasTollFlag);
+        return {
+          distance: distanceKm * 1000,
+          duration: durationSec,
+          geometry: {
+            coordinates: (latlngs.length > 0 ? latlngs : coordsList.map((c) => [c.lat, c.lng])).map(([lat, lng]) => [lng, lat])
+          },
+          legs: [],
+          _presetTollInfo: {
+            isToll,
+            label: isToll ? 'Via Jalan Tol' : 'Non-Tol',
+            tollStepCount: isToll ? 1 : 0,
+            tollRoadNames: Array.from(tollNames).slice(0, 2)
+          }
+        };
+      });
+    }
+
+    // Permintaan rute utama via Valhalla (FOSSGIS) dengan fallback otomatis ke OSRM
+    async function fetchOsrmRoutesWithFallback(coordsList, vehicleType, avoidToll) {
+      const valhallaEndpoints = [
+        'https://valhalla1.openstreetmap.de/route',
+        'https://valhalla.openstreetmap.de/route'
+      ];
+
+      const isMotorcycle = vehicleType === 'motorcycle';
+      const effectiveAvoidToll = isMotorcycle || Boolean(avoidToll);
+
+      const payload = {
+        locations: coordsList.map((c) => ({ lat: c.lat, lon: c.lng })),
+        costing: isMotorcycle ? 'motorcycle' : 'auto',
+        costing_options: isMotorcycle
+          ? {
+              motorcycle: {
+                use_tolls: 0.0,
+                use_highways: 0.35
+              }
+            }
+          : effectiveAvoidToll
+            ? {
+                auto: {
+                  use_tolls: 0.0,
+                  use_highways: 0.45
+                }
+              }
+            : {
+                auto: {
+                  use_tolls: 0.85
+                }
+              },
+        alternates: 2,
+        units: 'kilometers',
+        directions_options: {
+          language: 'id-ID'
+        }
+      };
+
+      for (const vUrl of valhallaEndpoints) {
+        try {
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), 9000);
+          const res = await fetch(vUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+            signal: controller.signal
+          });
+          clearTimeout(timer);
+          if (!res.ok) continue;
+          const vJson = await res.json();
+          const normalized = normalizeValhallaRoutes(vJson, effectiveAvoidToll, coordsList);
+          if (normalized.length > 0) {
+            return {
+              routes: normalized,
+              isOsrmReal: true,
+              engineName: 'Valhalla',
+              excludeApplied: effectiveAvoidToll,
+              fallbackNote: null
+            };
+          }
+        } catch (err) {
+          // coba endpoint Valhalla berikutnya atau fallback OSRM
+        }
+      }
+
+      // Fallback ke OSRM jika server Valhalla sedang sibuk
       const coordPath = coordsList.map((c) => `${c.lng},${c.lat}`).join(';');
       const baseUrl = `https://router.project-osrm.org/route/v1/driving/${coordPath}?overview=full&geometries=geojson&steps=true&alternatives=3`;
 
-      const attemptConfigs = avoidToll
+      const attemptConfigs = effectiveAvoidToll
         ? [
-            { url: `${baseUrl}&exclude=motorway`, excludeApplied: true, fallbackNote: null },
-            { url: `${baseUrl}&exclude=toll`, excludeApplied: true, fallbackNote: 'Menggunakan filter exclude=toll' },
-            { url: baseUrl, excludeApplied: false, fallbackNote: 'Server OSRM tidak mendukung filter hindari tol untuk ruas ini — menampilkan opsi rute terbaik.' }
+            { url: `${baseUrl}&exclude=motorway`, excludeApplied: true, fallbackNote: 'Valhalla sibuk — memakai OSRM (exclude=motorway)' },
+            { url: `${baseUrl}&exclude=toll`, excludeApplied: true, fallbackNote: 'Valhalla sibuk — memakai OSRM (exclude=toll)' },
+            { url: baseUrl, excludeApplied: false, fallbackNote: 'Valhalla & filter tol OSRM sedang sibuk — menampilkan rute terbaik OSRM.' }
           ]
         : [
-            { url: baseUrl, excludeApplied: false, fallbackNote: null }
+            { url: baseUrl, excludeApplied: false, fallbackNote: 'Valhalla sibuk — otomatis beralih ke OSRM' }
           ];
 
       for (const cfg of attemptConfigs) {
@@ -2643,16 +2965,17 @@
             return {
               routes: data.routes.slice(0, 3),
               isOsrmReal: true,
+              engineName: 'OSRM (Fallback)',
               excludeApplied: cfg.excludeApplied,
               fallbackNote: cfg.fallbackNote
             };
           }
         } catch (err) {
-          // coba konfigurasi berikutnya
+          // coba konfigurasi OSRM berikutnya
         }
       }
 
-      // Fallback koridor lurus jika seluruh OSRM tidak dapat dijangkau
+      // Fallback koridor lurus jika seluruh layanan rute tidak dapat dijangkau
       let distTotal = 0;
       const fallbackLatLngs = [];
       for (let seg = 0; seg < coordsList.length - 1; seg++) {
@@ -2666,7 +2989,7 @@
           fallbackLatLngs.push([a.lat + (b.lat - a.lat) * t, a.lng + (b.lng - a.lng) * t]);
         }
       }
-      const rawDur = (distTotal / (avoidToll ? 45 : 58)) * 3600;
+      const rawDur = (distTotal / (effectiveAvoidToll ? 45 : 58)) * 3600;
       return {
         routes: [{
           distance: distTotal * 1000,
@@ -2675,14 +2998,14 @@
           legs: []
         }],
         isOsrmReal: false,
+        engineName: 'Estimasi Koridor',
         excludeApplied: false,
-        fallbackNote: 'Layanan jalan OSRM sedang sibuk — menggunakan estimasi koridor.'
+        fallbackNote: 'Layanan Valhalla & OSRM sedang sibuk — menggunakan estimasi koridor.'
       };
     }
 
     async function analyzeRouteWeather() {
       const originId = document.getElementById('routeOrigin').value;
-      const viaId = document.getElementById('routeVia').value;
       const destId = document.getElementById('routeDest').value;
 
       if (originId === destId) {
@@ -2692,18 +3015,13 @@
 
       const origin = EAST_JAVA_CITIES.find((c) => c.id === originId);
       const dest = EAST_JAVA_CITIES.find((c) => c.id === destId);
-      let via = viaId ? EAST_JAVA_CITIES.find((c) => c.id === viaId) : null;
-
-      if (via && (via.id === origin.id || via.id === dest.id)) {
-        via = null;
-        document.getElementById('routeVia').value = '';
-        showToast('Titik Via sama dengan Asal/Tujuan — otomatis diabaikan.', 'info');
-      }
-
       if (!origin || !dest) return;
 
       const departureMs = getSelectedDepartureMs();
-      const avoidToll = state.routeMode === 'avoid_toll';
+      const isMotorcycle = state.vehicleType === 'motorcycle';
+      const avoidToll = isMotorcycle || Boolean(state.avoidToll);
+      const vehicleLabel = isMotorcycle ? 'Motor (Non-Tol)' : avoidToll ? 'Mobil (Hindari Tol)' : 'Mobil (Via Tol)';
+
       const btn = document.getElementById('btnAnalyzeRoute');
       const resultContainer = document.getElementById('routeResultContainer');
 
@@ -2713,16 +3031,16 @@
 
       resultContainer.innerHTML = `
         <div class="p-4 rounded-xl bg-sky-50/70 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-800/60 text-center space-y-1.5">
-          <p class="text-xs font-bold text-sky-900 dark:text-sky-200">Mengambil hingga 3 Opsi Jalur (OSRM) &amp; Prakiraan ETA...</p>
+          <p class="text-xs font-bold text-sky-900 dark:text-sky-200">Mengambil hingga 3 Opsi Jalur (Valhalla / OSRM) &amp; ETA...</p>
           <p class="text-[11px] text-sky-800/80 dark:text-sky-300/80">
-            ${avoidToll ? 'Mode Hindari Tol (Arteri/Motor)' : 'Mode Lewat Tol (Mobil)'}${via ? ` • Via ${escapeHtml(via.name)}` : ''} • Koreksi waktu +10%.
+            Mode ${escapeHtml(vehicleLabel)} • Koreksi waktu +10%.
           </p>
         </div>`;
 
       try {
-        // 1. Susun urutan koordinat (Origin -> [Via] -> Dest)
-        const coordPoints = via ? [origin, via, dest] : [origin, dest];
-        const osrmRes = await fetchOsrmRoutesWithFallback(coordPoints, avoidToll);
+        // 1. Ambil rute dari titik berangkat ke tujuan
+        const coordPoints = [origin, dest];
+        const osrmRes = await fetchOsrmRoutesWithFallback(coordPoints, state.vehicleType, avoidToll);
 
         // 2. Sampling titik sepanjang jalan untuk seluruh opsi rute (1..3 rute)
         const rawOptions = osrmRes.routes.map((routeObj, rIdx) => {
@@ -2731,9 +3049,8 @@
           const rawDurationSec = routeObj.duration;
           const adjustedDurationSec = Math.round(rawDurationSec * ROUTE_DURATION_CORRECTION);
           const samples = samplePointsAlongPolyline(latlngs, distanceKm, adjustedDurationSec);
-          const tollInfo = detectTollStatusFromOsrm(routeObj);
+          const tollInfo = routeObj._presetTollInfo || detectTollStatusFromOsrm(routeObj);
 
-          // Jika OSRM tidak mendeteksi steps saat fallback non-OSRM, hormati pilihan user
           if (!osrmRes.isOsrmReal) {
             tollInfo.isToll = !avoidToll;
             tollInfo.label = avoidToll ? 'Non-Tol' : 'Via Jalan Tol';
@@ -2820,13 +3137,14 @@
               }
             });
 
+            const etaDateObj = new Date(etaMs);
             return {
               ...s,
               label,
               etaMs,
-              etaTimeShort: formatWibTimeHHMM(new Date(etaMs)),
-              etaClock: formatWibClock(new Date(etaMs)),
-              etaDateTime: formatWibDateTime(new Date(etaMs)),
+              etaTimeShort: formatWibTimeHHMM(etaDateObj), // 19:17
+              etaClock: formatWibClock(etaDateObj),         // 19:17 WIB
+              etaDateTime: formatWibDateTime(etaDateObj),
               temp,
               rain,
               wind,
@@ -2839,11 +3157,8 @@
             };
           });
 
-          // Cari nama kota tengah khas pembeda alternatif
           const midWp = waypoints[Math.floor(waypoints.length / 2)];
-          const viaHint = via
-            ? `Via ${via.name.replace(/^Kab\.\s+/, '').replace(/^Kota\s+/, '')}`
-            : (midWp ? `Lewat ${midWp.label.replace(/^Ruas\s+/, '')}` : `Opsi ${opt.optionIndex + 1}`);
+          const viaHint = midWp ? `Lewat ${midWp.label.replace(/^Ruas\s+/, '')}` : `Opsi ${opt.optionIndex + 1}`;
 
           return {
             ...opt,
@@ -2888,15 +3203,16 @@
         const primary = enrichedOptions[initialSelectedIdx];
         state.activeRoute = {
           origin,
-          via,
           dest,
-          routeMode: state.routeMode,
+          vehicleType: state.vehicleType,
+          vehicleLabel,
+          avoidToll,
           departureMs,
           isOsrmReal: osrmRes.isOsrmReal,
+          engineName: osrmRes.engineName || 'Valhalla',
           fallbackNote: osrmRes.fallbackNote,
           alternatives: enrichedOptions,
           selectedIndex: initialSelectedIdx,
-          // Sinkronkan properti rute terpilih di top-level agar grafik & komponen lain kompatibel
           arrivalMs: primary.arrivalMs,
           distanceKm: primary.distanceKm,
           durationSec: primary.durationSec,
@@ -2931,23 +3247,21 @@
 
     function selectRouteAlternative(index) {
       if (!state.activeRoute || !state.activeRoute.alternatives[index]) return;
-      const opt = state.activeRoute.alternatives[index];
-
       state.activeRoute.selectedIndex = index;
-      state.activeRoute.arrivalMs = opt.arrivalMs;
-      state.activeRoute.distanceKm = opt.distanceKm;
-      state.activeRoute.durationSec = opt.durationSec;
-      state.activeRoute.rawDurationSec = opt.rawDurationSec;
-      state.activeRoute.latlngs = opt.latlngs;
-      state.activeRoute.waypoints = opt.waypoints;
-      state.activeRoute.hazards = opt.hazards;
-      state.activeRoute.tollInfo = opt.tollInfo;
+      const chosen = state.activeRoute.alternatives[index];
+
+      state.activeRoute.arrivalMs = chosen.arrivalMs;
+      state.activeRoute.distanceKm = chosen.distanceKm;
+      state.activeRoute.durationSec = chosen.durationSec;
+      state.activeRoute.rawDurationSec = chosen.rawDurationSec;
+      state.activeRoute.latlngs = chosen.latlngs;
+      state.activeRoute.waypoints = chosen.waypoints;
+      state.activeRoute.hazards = chosen.hazards;
+      state.activeRoute.tollInfo = chosen.tollInfo;
 
       renderRouteOnMap(false);
       renderRouteTimeline();
       if (state.dashboardOpen) renderCharts();
-
-      showToast(`Beralih ke Opsi ${index + 1} (${opt.viaHint} • ${opt.distanceKm} km, ${formatDurationShort(opt.durationSec)})`, 'info');
     }
 
     function getRouteSegmentColor(wp) {
@@ -2961,60 +3275,56 @@
       layerGroups.route.clearLayers();
       if (!state.layers.route || !state.activeRoute) return;
 
-      const { alternatives, selectedIndex, via } = state.activeRoute;
+      const { alternatives, selectedIndex } = state.activeRoute;
       const activeOpt = alternatives[selectedIndex] || alternatives[0];
       const { latlngs, waypoints } = activeOpt;
 
-      // 1. Gambar garis rute alternatif (abu-abu putus-putus) terlebih dahulu di lapisan bawah — klikabel langsung di peta
+      // 1. Gambar garis rute alternatif (abu-abu putus-putus) di lapisan bawah — bisa langsung diklik di peta
       alternatives.forEach((alt, altIdx) => {
         if (altIdx === selectedIndex) return;
 
-        // Outline halus agar tetap terlihat di basemap Topografi/Satelit
-        L.polyline(alt.latlngs, {
-          color: '#ffffff',
-          weight: 7,
-          opacity: 0.65,
-          lineCap: 'round',
-          lineJoin: 'round',
-          interactive: false
-        }).addTo(layerGroups.route);
-
-        const altLine = L.polyline(alt.latlngs, {
+        const hitLine = L.polyline(alt.latlngs, {
           color: '#64748b',
-          weight: 4.5,
-          opacity: 0.85,
-          dashArray: '9, 8',
+          weight: 14,
+          opacity: 0.01,
           lineCap: 'round',
           lineJoin: 'round'
         });
 
-        const dryTag = alt.isDrier ? ' • <span class="text-emerald-400 font-bold">Lebih Kering</span>' : '';
-        altLine.bindTooltip(
-          `<div class="font-bold">Alternatif ${altIdx + 1}: ${escapeHtml(alt.viaHint)}${dryTag}</div>
-           <div class="text-[11px] text-slate-200 font-mono">${alt.distanceKm} km • ${formatDurationShort(alt.durationSec)} • ${escapeHtml(alt.tollInfo.label)}</div>
-           <div class="text-[10px] text-sky-300 mt-0.5">Klik garis untuk memilih jalur ini</div>`,
-          { sticky: true, className: 'jatim-tooltip' }
-        );
+        const altLine = L.polyline(alt.latlngs, {
+          color: state.theme === 'dark' ? '#94a3b8' : '#64748b',
+          weight: 5,
+          opacity: 0.78,
+          dashArray: '8, 8',
+          lineCap: 'round',
+          lineJoin: 'round'
+        });
 
-        altLine.on('mouseover', () => {
-          altLine.setStyle({ color: '#0284c7', weight: 5.5, opacity: 0.95 });
-        });
-        altLine.on('mouseout', () => {
-          altLine.setStyle({ color: '#64748b', weight: 4.5, opacity: 0.85 });
-        });
-        altLine.on('click', (e) => {
+        const tipHtml = `
+          <div class="font-bold">Alternatif ${altIdx + 1} (${escapeHtml(alt.viaHint)})</div>
+          <div class="text-[11px] text-slate-200 font-mono">${alt.distanceKm} km • ${formatDurationShort(alt.durationSec)} • ${escapeHtml(alt.tollInfo.label)}${alt.isDrier ? ' • Lebih Kering' : ''}</div>
+          <div class="text-[10px] text-sky-300 mt-0.5">Klik untuk pilih jalur ini</div>
+        `;
+
+        hitLine.bindTooltip(tipHtml, { sticky: true, className: 'jatim-tooltip' });
+        altLine.bindTooltip(tipHtml, { sticky: true, className: 'jatim-tooltip' });
+
+        const onSelectAlt = (e) => {
           L.DomEvent.stopPropagation(e);
           selectRouteAlternative(altIdx);
-        });
+        };
+        hitLine.on('click', onSelectAlt);
+        altLine.on('click', onSelectAlt);
 
         altLine.addTo(layerGroups.route);
+        hitLine.addTo(layerGroups.route);
       });
 
-      // 2. Outline putih halus untuk rute aktif terpilih
+      // 2. Outline putih/gelap halus agar rute utama kontras di semua basemap
       L.polyline(latlngs, {
         color: state.theme === 'dark' ? '#0f172a' : '#ffffff',
-        weight: 8.5,
-        opacity: 0.9,
+        weight: 9,
+        opacity: 0.88,
         lineCap: 'round',
         lineJoin: 'round'
       }).addTo(layerGroups.route);
@@ -3029,7 +3339,7 @@
 
         const segLine = L.polyline(segCoords, {
           color: segColor,
-          weight: 5,
+          weight: 5.5,
           opacity: 0.96,
           lineCap: 'round',
           lineJoin: 'round'
@@ -3043,28 +3353,14 @@
         segLine.addTo(layerGroups.route);
       }
 
-      // 4. Penanda opsional kota Via jika dipilih
-      if (via) {
-        const viaMarker = L.marker([via.lat, via.lng], {
-          icon: L.divIcon({
-            className: 'custom-route-icon',
-            html: `<div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-500 text-slate-950 border-2 border-white shadow-md text-[10px] font-extrabold whitespace-nowrap"><span>VIA</span><span>${escapeHtml(via.name.replace(/^Kab\.\s+/, '').replace(/^Kota\s+/, ''))}</span></div>`,
-            iconSize: [0, 0],
-            iconAnchor: [32, -8]
-          }),
-          zIndexOffset: 820
-        });
-        viaMarker.addTo(layerGroups.route);
-      }
-
-      // 5. Marker titik rute informatif: [Ikon Cuaca SVG] 19:17 | 27°C • Kondisi
+      // 4. Marker titik rute informatif: [Ikon Cuaca SVG] 19:17 | 27°C • Kondisi
       waypoints.forEach((wp, idx) => {
         const isStart = idx === 0;
         const isEnd = idx === waypoints.length - 1;
         const meta = getWeatherMeta(wp.category);
         const segColor = getRouteSegmentColor(wp);
         const svgIcon = getWeatherSvg(wp.category, 14);
-        const condShort = meta.shortLabel; // Cerah / Berawan / Hujan / Petir
+        const condShort = meta.shortLabel;
 
         const endpointChip = isStart
           ? `<span class="w-4 h-4 rounded-full bg-emerald-600 text-white flex items-center justify-center text-[9px] font-extrabold shrink-0">A</span>`
@@ -3122,7 +3418,7 @@
         <div class="space-y-1.5">
           <div class="flex items-center justify-between">
             <p class="text-[10px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
-              Pilihan Jalur (${r.alternatives.length} Opsi OSRM)
+              Pilihan Jalur (${r.alternatives.length} Opsi • ${escapeHtml(r.engineName || 'Valhalla')})
             </p>
             <span class="text-[10px] font-mono text-slate-500 dark:text-slate-400">Durasi +10%</span>
           </div>
@@ -3238,7 +3534,7 @@
           ${safetyBanner}
           ${fallbackNotice}
           <p class="text-[10px] text-slate-600 dark:text-slate-300">
-            Berangkat: <strong class="font-mono">${formatWibDateTime(new Date(r.departureMs))}</strong> • ${escapeHtml(activeOpt.tollInfo.label)}${r.via ? ` • Via ${escapeHtml(r.via.name)}` : ''}
+            Berangkat: <strong class="font-mono">${formatWibDateTime(new Date(r.departureMs))}</strong> • ${escapeHtml(r.vehicleLabel)} • ${escapeHtml(activeOpt.tollInfo.label)}
           </p>
         </div>
         <div class="space-y-1.5">${timelineHtml}</div>
@@ -3270,7 +3566,7 @@
       layerGroups.route.clearLayers();
       document.getElementById('btnClearRoute').classList.add('hidden');
       renderEmptyRoutePrompt();
-      renderCityMarkersLayer(); // kembalikan kecerahan & label seluruh kota
+      renderCityMarkersLayer();
       if (state.dashboardOpen) renderCharts();
     }
 
@@ -3288,6 +3584,12 @@
     function closeInspectorDrawer() {
       state.inspectorOpen = false;
       document.getElementById('inspectorDrawer').classList.add('translate-x-[120%]');
+      if (state.selectedCityId !== null) {
+        state.selectedCityId = null;
+        renderBoundariesLayer();
+        renderCityMarkersLayer();
+        renderCityList();
+      }
     }
 
     function selectCity(cityId, shouldFly = true) {
@@ -3357,18 +3659,14 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-3 gap-1.5">
+        <div class="grid grid-cols-2 gap-2">
           <button id="btnInspSetOrigin" type="button"
-            class="py-2 px-2 rounded-xl text-[11px] font-bold bg-emerald-50 dark:bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-500/30 hover:bg-emerald-100 transition cursor-pointer">
-            Asal Rute
-          </button>
-          <button id="btnInspSetVia" type="button"
-            class="py-2 px-2 rounded-xl text-[11px] font-bold bg-amber-50 dark:bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-500/30 hover:bg-amber-100 transition cursor-pointer">
-            Lewat / Via
+            class="py-2 px-3 rounded-xl text-xs font-bold bg-emerald-50 dark:bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-500/30 hover:bg-emerald-100 transition cursor-pointer">
+            Jadikan Asal Rute
           </button>
           <button id="btnInspSetDest" type="button"
-            class="py-2 px-2 rounded-xl text-[11px] font-bold bg-sky-50 dark:bg-sky-500/15 text-sky-800 dark:text-sky-300 border border-sky-200 dark:border-sky-500/30 hover:bg-sky-100 transition cursor-pointer">
-            Tujuan Rute
+            class="py-2 px-3 rounded-xl text-xs font-bold bg-sky-50 dark:bg-sky-500/15 text-sky-800 dark:text-sky-300 border border-sky-200 dark:border-sky-500/30 hover:bg-sky-100 transition cursor-pointer">
+            Jadikan Tujuan Rute
           </button>
         </div>
       `;
@@ -3381,16 +3679,6 @@
           toggleLeftPanel(true);
         }
         showToast(`${city.name} dipilih sebagai titik berangkat.`, 'info');
-      });
-
-      document.getElementById('btnInspSetVia').addEventListener('click', () => {
-        document.getElementById('routeVia').value = city.id;
-        switchTab('rute');
-        if (window.innerWidth < 1024) {
-          closeInspectorDrawer();
-          toggleLeftPanel(true);
-        }
-        showToast(`${city.name} dipilih sebagai titik Lewat / Via.`, 'info');
       });
 
       document.getElementById('btnInspSetDest').addEventListener('click', () => {
@@ -3824,10 +4112,6 @@
         state.layers.cities = e.target.checked;
         renderCityMarkersLayer();
       });
-      document.getElementById('toggleLayerRadar').addEventListener('change', (e) => {
-        state.layers.radar = e.target.checked;
-        renderRadarLayer();
-      });
       document.getElementById('toggleLayerDisasters').addEventListener('change', (e) => {
         state.layers.disasters = e.target.checked;
         renderDisasterMapLayer();
@@ -3880,16 +4164,25 @@
         });
       });
 
-      // Route Controls: Mode Tol vs Hindari Tol
-      document.querySelectorAll('.routemode-btn').forEach((btn) => {
+      // Route Controls: Kendaraan (Mobil vs Motor) & Opsi Hindari Tol
+      document.querySelectorAll('.vehicle-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
-          const nextMode = btn.dataset.routemode;
-          if (state.routeMode === nextMode) return;
-          setRouteMode(nextMode);
+          const nextVehicle = btn.dataset.vehicle;
+          if (state.vehicleType === nextVehicle) return;
+          state.vehicleType = nextVehicle;
+          updateVehicleAndTollUI();
           if (state.activeRoute) {
             analyzeRouteWeather();
           }
         });
+      });
+
+      document.getElementById('toggleAvoidToll').addEventListener('change', (e) => {
+        state.avoidToll = e.target.checked;
+        updateVehicleAndTollUI();
+        if (state.activeRoute && state.vehicleType === 'car') {
+          analyzeRouteWeather();
+        }
       });
 
       document.getElementById('btnSwapRoute').addEventListener('click', () => {
@@ -3913,16 +4206,6 @@
             const ymd = toWibDatetimeLocalValue(tom).slice(0, 10);
             input.value = `${ymd}T07:00`;
           }
-        });
-      });
-
-      document.querySelectorAll('.preset-route-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const [orig, via, dest] = btn.dataset.preset.split(',');
-          document.getElementById('routeOrigin').value = orig;
-          document.getElementById('routeVia').value = via || '';
-          document.getElementById('routeDest').value = dest;
-          analyzeRouteWeather();
         });
       });
 
@@ -4099,12 +4382,10 @@
       renderDisasterViews();
       refreshIcons();
 
-      // Responsif layar HP: tutup panel kiri awal agar peta terlihat penuh
       if (window.innerWidth < 768) {
         toggleLeftPanel(false);
       }
 
-      // Muat batas administrasi 38 kab/kota & seluruh data real-time secara paralel
       loadEastJavaBoundaries();
       fetchLiveWeatherAllCities(true);
       fetchLiveDisastersEastJava(true);
