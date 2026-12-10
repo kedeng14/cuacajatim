@@ -169,6 +169,26 @@
       outline-offset: 2px;
     }
 
+    :root {
+      --ui-top-offset: 72px;
+    }
+
+    /* Ukuran target sentuh minimal 44x44px khusus perangkat layar sentuh */
+    @media (pointer: coarse) {
+      .touch-target {
+        min-width: 44px;
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .touch-chip {
+        min-height: 36px;
+        padding-top: 0.375rem;
+        padding-bottom: 0.375rem;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
@@ -188,11 +208,11 @@
   <div id="map" class="fixed inset-0 w-full h-full"></div>
 
   <!-- ==================== TOP FLOATING NAVIGATION BAR ==================== -->
-  <header class="fixed top-3 left-3 right-3 z-[500] pointer-events-none flex flex-wrap items-center justify-between gap-2">
+  <header id="mainHeader" class="fixed top-3 left-3 right-3 z-[500] pointer-events-none flex flex-wrap items-center justify-between gap-2">
     <!-- Brand & Sidebar Toggle -->
     <div class="pointer-events-auto flex items-center gap-2.5 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border border-slate-200/85 dark:border-slate-700/75 rounded-2xl px-3 py-2 shadow-float dark:shadow-float-dark">
-      <button id="btnToggleLeftPanel" type="button" aria-label="Buka atau tutup panel kontrol"
-        class="p-2 rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer">
+      <button id="btnToggleLeftPanel" type="button" aria-label="Buka atau tutup panel kontrol" aria-expanded="true" aria-controls="leftPanel"
+        class="touch-target p-2 rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer">
         <i data-lucide="panel-left" class="w-5 h-5"></i>
       </button>
 
@@ -233,36 +253,36 @@
     <!-- Right Action Controls -->
     <div class="pointer-events-auto flex items-center gap-1.5 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border border-slate-200/85 dark:border-slate-700/75 rounded-2xl p-1.5 shadow-float dark:shadow-float-dark">
       <!-- Auto-Sync Countdown & Settings Trigger (Mode Hemat) -->
-      <button id="btnAutoSyncMenu" type="button" title="Pengaturan Auto-Sync Real-Time, Mode Hemat &amp; Notifikasi"
-        class="flex items-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-semibold bg-emerald-50/90 dark:bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-500/30 hover:bg-emerald-100 dark:hover:bg-emerald-500/25 transition cursor-pointer">
-        <span id="autoSyncDot" class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0"></span>
+      <button id="btnAutoSyncMenu" type="button" aria-label="Pengaturan Auto-Sync Real-Time dan Notifikasi" aria-expanded="false" aria-controls="autoSyncPopover" title="Pengaturan Auto-Sync Real-Time, Mode Hemat &amp; Notifikasi"
+        class="touch-target flex items-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-semibold bg-emerald-50/90 dark:bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-500/30 hover:bg-emerald-100 dark:hover:bg-emerald-500/25 transition cursor-pointer">
+        <span id="autoSyncDot" class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
         <span class="hidden lg:inline">Auto</span>
         <span id="autoSyncCountdown" class="font-mono text-[11px] font-bold tabular-nums">02:00</span>
       </button>
 
       <!-- Quick Sound Alert Mute / Unmute Toggle -->
       <button id="btnQuickSoundToggle" type="button" aria-label="Aktifkan atau bisukan suara peringatan dini" aria-pressed="false" title="Suara Peringatan: Dibisukan (Klik untuk Aktifkan)"
-        class="p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer">
+        class="touch-target p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer">
         <i id="iconSoundOff" data-lucide="volume-x" class="w-4 h-4 block"></i>
         <i id="iconSoundOn" data-lucide="volume-2" class="w-4 h-4 hidden text-amber-600 dark:text-amber-400"></i>
       </button>
 
-      <button id="btnSyncAll" type="button" title="Muat ulang seluruh data real-time (Open-Meteo, BMKG, USGS, GDACS)"
-        class="flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer">
+      <button id="btnSyncAll" type="button" aria-label="Segarkan seluruh data cuaca dan peringatan" title="Muat ulang seluruh data real-time (Open-Meteo, BMKG, USGS, GDACS)"
+        class="touch-target flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer">
         <i id="syncIcon" data-lucide="refresh-cw" class="w-4 h-4 text-sky-600 dark:text-sky-400"></i>
         <span class="hidden sm:inline" id="syncLabel">Segarkan</span>
       </button>
 
       <div class="w-px h-5 bg-slate-200 dark:bg-slate-700"></div>
 
-      <button id="btnToggleDashboard" type="button"
-        class="flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-semibold bg-sky-50 dark:bg-sky-500/15 text-sky-800 dark:text-sky-300 border border-sky-200/80 dark:border-sky-500/30 hover:bg-sky-100 dark:hover:bg-sky-500/25 transition cursor-pointer">
+      <button id="btnToggleDashboard" type="button" aria-label="Buka atau tutup dashboard grafik" aria-expanded="false" aria-controls="dashboardDrawer"
+        class="touch-target flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-semibold bg-sky-50 dark:bg-sky-500/15 text-sky-800 dark:text-sky-300 border border-sky-200/80 dark:border-sky-500/30 hover:bg-sky-100 dark:hover:bg-sky-500/25 transition cursor-pointer">
         <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
         <span class="hidden md:inline">Dashboard Grafik</span>
       </button>
 
       <button id="btnThemeToggle" type="button" aria-label="Ganti tema terang atau gelap" title="Ganti Mode Terang / Gelap"
-        class="p-2 rounded-xl text-slate-700 dark:text-amber-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer">
+        class="touch-target p-2 rounded-xl text-slate-700 dark:text-amber-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer">
         <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
         <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
       </button>
@@ -270,8 +290,8 @@
   </header>
 
   <!-- ==================== AUTO-SYNC & NOTIFICATION SETTINGS POPOVER ==================== -->
-  <div id="autoSyncPopover"
-    class="hidden fixed top-[72px] right-3 z-[540] w-[calc(100vw-24px)] sm:w-80 bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border border-slate-200/90 dark:border-slate-700/80 rounded-2xl p-4 shadow-float dark:shadow-float-dark space-y-3.5">
+  <div id="autoSyncPopover" role="dialog" aria-label="Pengaturan Auto-Sync Real-Time" style="top: var(--ui-top-offset, 72px);"
+    class="hidden fixed right-3 z-[540] w-[calc(100vw-24px)] sm:w-80 bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border border-slate-200/90 dark:border-slate-700/80 rounded-2xl p-4 shadow-float dark:shadow-float-dark space-y-3.5">
     <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-200/80 dark:border-slate-800">
       <div class="flex items-center gap-2">
         <span class="w-7 h-7 rounded-xl bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 flex items-center justify-center">
@@ -279,11 +299,11 @@
         </span>
         <div>
           <h3 class="text-xs font-bold text-slate-900 dark:text-white leading-tight">Auto-Sync Real-Time</h3>
-          <p id="autoSyncModeDesc" class="text-[10px] text-slate-600 dark:text-slate-300">Mode Hemat • Jeda otomatis saat pindah tab</p>
+          <p id="autoSyncModeDesc" class="text-[11px] text-slate-600 dark:text-slate-300">Mode Hemat • Jeda otomatis saat pindah tab</p>
         </div>
       </div>
       <button id="btnCloseAutoSyncPopover" type="button" aria-label="Tutup pengaturan Auto-Sync"
-        class="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-rose-50 hover:text-rose-600 hover:border-rose-200 dark:hover:bg-rose-950/60 dark:hover:text-rose-300 dark:hover:border-rose-800 transition cursor-pointer">
+        class="touch-target p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-rose-50 hover:text-rose-600 hover:border-rose-200 dark:hover:bg-rose-950/60 dark:hover:text-rose-300 dark:hover:border-rose-800 transition cursor-pointer">
         <i data-lucide="x" class="w-3.5 h-3.5"></i>
       </button>
     </div>
@@ -361,7 +381,7 @@
           <p id="soundAlertStatus" class="text-[10px] text-slate-600 dark:text-slate-300">Dibisukan (Mute) agar tidak mengagetkan</p>
         </div>
         <div class="flex items-center gap-1 shrink-0">
-          <button id="btnTestSound" type="button" title="Dengarkan contoh bunyi peringatan lembut"
+          <button id="btnTestSound" type="button" aria-label="Tes bunyi peringatan lembut" title="Dengarkan contoh bunyi peringatan lembut"
             class="px-2 py-1.5 rounded-xl text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition cursor-pointer">
             Tes
           </button>
@@ -375,39 +395,40 @@
   </div>
 
   <!-- ==================== FLOATING EARLY WARNING BANNER (JATIM STRICT) ==================== -->
-  <div id="earlyWarningWrapper" class="fixed top-[72px] left-3 right-3 sm:left-[404px] sm:right-3 z-[470] pointer-events-none flex justify-center transition-all duration-300"></div>
+  <div id="earlyWarningWrapper" role="region" aria-label="Peringatan Dini Jawa Timur" aria-live="polite" style="top: var(--ui-top-offset, 72px);"
+    class="fixed left-3 right-3 sm:left-[404px] sm:right-3 z-[470] pointer-events-none flex justify-center transition-all duration-300"></div>
 
   <!-- ==================== LEFT FLOATING SIDEBAR ==================== -->
-  <aside id="leftPanel"
-    class="fixed top-[72px] bottom-3 left-3 z-[450] w-[calc(100vw-24px)] sm:w-[380px] flex flex-col bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border border-slate-200/85 dark:border-slate-700/75 rounded-2xl shadow-float dark:shadow-float-dark transition-transform duration-300 ease-out">
+  <aside id="leftPanel" aria-label="Panel Kontrol Cuaca, Rute, dan Peringatan" style="top: var(--ui-top-offset, 72px);"
+    class="fixed bottom-3 left-3 z-[450] w-[calc(100vw-24px)] sm:w-[380px] flex flex-col bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border border-slate-200/85 dark:border-slate-700/75 rounded-2xl shadow-float dark:shadow-float-dark transition-transform duration-300 ease-out">
 
     <!-- Mobile / Tablet Forecast Horizon Bar -->
     <div class="flex xl:hidden items-center justify-between gap-1 px-3 pt-3 pb-2 border-b border-slate-200/70 dark:border-slate-800">
       <span class="text-[11px] font-semibold text-slate-600 dark:text-slate-300">Prakiraan:</span>
       <div class="flex items-center gap-1">
-        <button type="button" data-horizon="0" aria-pressed="true" class="horizon-btn-mobile px-2 py-1 rounded-lg text-[11px] font-semibold transition cursor-pointer bg-sky-600 text-white shadow-sm">Kini</button>
-        <button type="button" data-horizon="3" aria-pressed="false" class="horizon-btn-mobile px-2 py-1 rounded-lg text-[11px] font-semibold transition cursor-pointer text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">+3j</button>
-        <button type="button" data-horizon="6" aria-pressed="false" class="horizon-btn-mobile px-2 py-1 rounded-lg text-[11px] font-semibold transition cursor-pointer text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">+6j</button>
-        <button type="button" data-horizon="12" aria-pressed="false" class="horizon-btn-mobile px-2 py-1 rounded-lg text-[11px] font-semibold transition cursor-pointer text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">+12j</button>
-        <button type="button" data-horizon="24" aria-pressed="false" class="horizon-btn-mobile px-2 py-1 rounded-lg text-[11px] font-semibold transition cursor-pointer text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">+24j</button>
+        <button type="button" data-horizon="0" aria-pressed="true" class="horizon-btn-mobile touch-chip px-2 py-1 rounded-lg text-[11px] font-semibold transition cursor-pointer bg-sky-600 text-white shadow-sm">Kini</button>
+        <button type="button" data-horizon="3" aria-pressed="false" class="horizon-btn-mobile touch-chip px-2 py-1 rounded-lg text-[11px] font-semibold transition cursor-pointer text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">+3j</button>
+        <button type="button" data-horizon="6" aria-pressed="false" class="horizon-btn-mobile touch-chip px-2 py-1 rounded-lg text-[11px] font-semibold transition cursor-pointer text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">+6j</button>
+        <button type="button" data-horizon="12" aria-pressed="false" class="horizon-btn-mobile touch-chip px-2 py-1 rounded-lg text-[11px] font-semibold transition cursor-pointer text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">+12j</button>
+        <button type="button" data-horizon="24" aria-pressed="false" class="horizon-btn-mobile touch-chip px-2 py-1 rounded-lg text-[11px] font-semibold transition cursor-pointer text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">+24j</button>
       </div>
     </div>
 
     <!-- Segmented Navigation Tabs -->
     <div class="p-3 pb-2">
-      <div class="grid grid-cols-3 gap-1 p-1 bg-slate-100 dark:bg-slate-800/90 rounded-xl">
-        <button id="tabBtnWilayah" data-tab="wilayah" type="button"
-          class="tab-btn flex items-center justify-center gap-1.5 py-2 px-2 rounded-lg text-xs font-semibold transition cursor-pointer bg-white dark:bg-slate-700 text-sky-700 dark:text-sky-300 shadow-sm">
+      <div role="tablist" aria-label="Navigasi Panel Utama" class="grid grid-cols-3 gap-1 p-1 bg-slate-100 dark:bg-slate-800/90 rounded-xl">
+        <button id="tabBtnWilayah" data-tab="wilayah" type="button" role="tab" aria-selected="true" aria-controls="tabContentWilayah"
+          class="tab-btn touch-chip flex items-center justify-center gap-1.5 py-2 px-2 rounded-lg text-xs font-semibold transition cursor-pointer bg-white dark:bg-slate-700 text-sky-700 dark:text-sky-300 shadow-sm">
           <i data-lucide="cloud-sun" class="w-3.5 h-3.5"></i>
           <span>38 Wil.</span>
         </button>
-        <button id="tabBtnRute" data-tab="rute" type="button"
-          class="tab-btn flex items-center justify-center gap-1.5 py-2 px-2 rounded-lg text-xs font-semibold transition cursor-pointer text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
+        <button id="tabBtnRute" data-tab="rute" type="button" role="tab" aria-selected="false" aria-controls="tabContentRute"
+          class="tab-btn touch-chip flex items-center justify-center gap-1.5 py-2 px-2 rounded-lg text-xs font-semibold transition cursor-pointer text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
           <i data-lucide="navigation" class="w-3.5 h-3.5"></i>
           <span>Rute ETA</span>
         </button>
-        <button id="tabBtnBencana" data-tab="bencana" type="button"
-          class="tab-btn flex items-center justify-center gap-1.5 py-2 px-2 rounded-lg text-xs font-semibold transition cursor-pointer text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white relative">
+        <button id="tabBtnBencana" data-tab="bencana" type="button" role="tab" aria-selected="false" aria-controls="tabContentBencana"
+          class="tab-btn touch-chip flex items-center justify-center gap-1.5 py-2 px-2 rounded-lg text-xs font-semibold transition cursor-pointer text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white relative">
           <i data-lucide="shield-alert" class="w-3.5 h-3.5"></i>
           <span>Peringatan</span>
           <span id="badgeDisasterCount" class="ml-0.5 px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-500 text-white leading-none">0</span>
@@ -416,8 +437,7 @@
     </div>
 
     <!-- ==================== TAB 1: CUACA 38 KABUPATEN/KOTA ==================== -->
-    <section id="tabContentWilayah" class="flex-1 flex flex-col min-h-0 px-3 pb-3">
-      <!-- KPI Mini Summary Strip -->
+    <section id="tabContentWilayah" role="tabpanel" aria-labelledby="tabBtnWilayah" class="flex-1 flex flex-col min-h-0 px-3 pb-3">
       <div class="grid grid-cols-3 gap-2 mb-3">
         <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/60">
           <p class="text-[10px] font-semibold text-slate-600 dark:text-slate-300 uppercase tracking-wider">Rata2 Suhu</p>
@@ -436,30 +456,30 @@
       <!-- Search Input -->
       <div class="relative mb-2.5">
         <i data-lucide="search" class="w-4 h-4 text-slate-500 dark:text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-        <input id="searchCityInput" type="text" placeholder="Cari 38 kab/kota di Jawa Timur..."
+        <input id="searchCityInput" type="text" aria-label="Cari 38 kabupaten atau kota di Jawa Timur" placeholder="Cari 38 kab/kota di Jawa Timur..."
           class="w-full pl-9 pr-3 py-2 text-xs rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 placeholder-slate-500 dark:placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500 transition" />
       </div>
 
       <!-- Weather Condition Filter Chips -->
       <div class="flex items-center gap-1.5 overflow-x-auto pb-2 mb-1 thin-scroll">
-        <button type="button" data-wfilter="all" aria-pressed="true" class="wfilter-chip shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-900 text-white dark:bg-sky-500 dark:text-slate-950 cursor-pointer transition">Semua (38)</button>
-        <button type="button" data-wfilter="clear" aria-pressed="false" class="wfilter-chip shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer transition">Cerah</button>
-        <button type="button" data-wfilter="cloudy" aria-pressed="false" class="wfilter-chip shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer transition">Berawan</button>
-        <button type="button" data-wfilter="rain" aria-pressed="false" class="wfilter-chip shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer transition">Hujan</button>
-        <button type="button" data-wfilter="storm" aria-pressed="false" class="wfilter-chip shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer transition">Lebat/Petir</button>
+        <button type="button" data-wfilter="all" aria-pressed="true" class="wfilter-chip touch-chip shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-900 text-white dark:bg-sky-500 dark:text-slate-950 cursor-pointer transition">Semua (38)</button>
+        <button type="button" data-wfilter="clear" aria-pressed="false" class="wfilter-chip touch-chip shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer transition">Cerah</button>
+        <button type="button" data-wfilter="cloudy" aria-pressed="false" class="wfilter-chip touch-chip shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer transition">Berawan</button>
+        <button type="button" data-wfilter="rain" aria-pressed="false" class="wfilter-chip touch-chip shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer transition">Hujan</button>
+        <button type="button" data-wfilter="storm" aria-pressed="false" class="wfilter-chip touch-chip shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer transition">Lebat/Petir</button>
       </div>
 
       <!-- Scrollable List of 38 East Java Cities -->
       <div id="cityListContainer" class="flex-1 overflow-y-auto thin-scroll space-y-1.5 pr-1"></div>
 
       <!-- Data Attribution -->
-      <p id="weatherSourceFooter" class="pt-2 mt-1 border-t border-slate-200/75 dark:border-slate-800 text-[10px] text-slate-600 dark:text-slate-300 leading-tight">
+      <p id="weatherSourceFooter" class="pt-2 mt-1 border-t border-slate-200/75 dark:border-slate-800 text-[11px] text-slate-600 dark:text-slate-300 leading-tight">
         Sumber Cuaca Asli: <strong>Open-Meteo</strong> (ECMWF / GFS) • Zona Waktu WIB.
       </p>
     </section>
 
     <!-- ==================== TAB 2: CUACA RUTE PERJALANAN BERBASIS ETA ==================== -->
-    <section id="tabContentRute" class="hidden flex-1 flex flex-col min-h-0 px-3 pb-3">
+    <section id="tabContentRute" role="tabpanel" aria-labelledby="tabBtnRute" class="hidden flex-1 flex flex-col min-h-0 px-3 pb-3">
       <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/70 space-y-2.5 mb-3">
         <!-- Origin & Destination -->
         <div class="flex items-center gap-2">
@@ -471,24 +491,27 @@
 
           <div class="flex-1 space-y-2">
             <div>
-              <label for="routeOrigin" class="block text-[10px] font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-0.5">Titik Berangkat</label>
+              <label for="routeOrigin" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-0.5">Titik Berangkat</label>
               <select id="routeOrigin"
                 class="w-full text-xs font-semibold rounded-xl px-2.5 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer">
               </select>
             </div>
             <div>
-              <label for="routeDest" class="block text-[10px] font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-0.5">Tujuan Perjalanan</label>
+              <label for="routeDest" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-0.5">Tujuan Perjalanan</label>
               <select id="routeDest"
                 class="w-full text-xs font-semibold rounded-xl px-2.5 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer">
               </select>
             </div>
           </div>
 
-          <button id="btnSwapRoute" type="button" title="Tukar asal &amp; tujuan"
-            class="p-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer">
+          <button id="btnSwapRoute" type="button" aria-label="Tukar titik berangkat dan tujuan" title="Tukar asal &amp; tujuan"
+            class="touch-target p-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer">
             <i data-lucide="arrow-up-down" class="w-4 h-4"></i>
           </button>
         </div>
+
+        <!-- Pesan Validasi Inline Rute -->
+        <p id="routeInlineError" role="alert" class="hidden text-[11px] font-semibold text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800/60 rounded-xl px-2.5 py-1.5"></p>
 
         <!-- Mode Kendaraan (Mobil vs Motor) & Opsi Jalan Tol -->
         <div class="pt-1.5 border-t border-slate-200/75 dark:border-slate-700/70 space-y-2">
@@ -553,8 +576,8 @@
             <i data-lucide="route" class="w-4 h-4"></i>
             <span>Analisis Cuaca Rute (ETA)</span>
           </button>
-          <button id="btnClearRoute" type="button" title="Hapus rute dari peta"
-            class="hidden p-2.5 rounded-xl bg-slate-200/80 dark:bg-slate-700 text-slate-700 dark:text-slate-200 hover:bg-rose-100 hover:text-rose-600 dark:hover:bg-rose-900/50 dark:hover:text-rose-300 transition cursor-pointer">
+          <button id="btnClearRoute" type="button" aria-label="Hapus rute dari peta" title="Hapus rute dari peta"
+            class="touch-target hidden p-2.5 rounded-xl bg-slate-200/80 dark:bg-slate-700 text-slate-700 dark:text-slate-200 hover:bg-rose-100 hover:text-rose-600 dark:hover:bg-rose-900/50 dark:hover:text-rose-300 transition cursor-pointer">
             <i data-lucide="x" class="w-4 h-4"></i>
           </button>
         </div>
@@ -565,7 +588,7 @@
     </section>
 
     <!-- ==================== TAB 3: PERINGATAN & KEBENCANAAN KHUSUS JAWA TIMUR ==================== -->
-    <section id="tabContentBencana" class="hidden flex-1 flex flex-col min-h-0 px-3 pb-3">
+    <section id="tabContentBencana" role="tabpanel" aria-labelledby="tabBtnBencana" class="hidden flex-1 flex flex-col min-h-0 px-3 pb-3">
       <!-- Live API Status Bar (BMKG, USGS, GDACS, Cuaca Ekstrem) -->
       <div class="p-2.5 mb-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/75 border border-slate-200/80 dark:border-slate-700/70 space-y-2">
         <div class="flex items-center justify-between gap-2">
@@ -583,8 +606,8 @@
               <span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>Cuaca
             </span>
           </div>
-          <button id="btnSyncDisasters" type="button" title="Perbarui data peringatan real-time khusus Jawa Timur"
-            class="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[10px] font-bold bg-sky-600 hover:bg-sky-700 text-white transition cursor-pointer shrink-0">
+          <button id="btnSyncDisasters" type="button" aria-label="Perbarui data peringatan real-time khusus Jawa Timur" title="Perbarui data peringatan real-time khusus Jawa Timur"
+            class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-sky-600 hover:bg-sky-700 text-white transition cursor-pointer shrink-0">
             <i id="syncDisasterIcon" data-lucide="refresh-cw" class="w-3 h-3"></i>
             <span>Sync</span>
           </button>
@@ -616,22 +639,22 @@
       <div id="disasterListContainer" class="flex-1 overflow-y-auto thin-scroll space-y-2 pr-1"></div>
 
       <!-- Attribution Footer -->
-      <p class="pt-2 mt-1 border-t border-slate-200/75 dark:border-slate-800 text-[10px] text-slate-600 dark:text-slate-300 leading-tight">
+      <p class="pt-2 mt-1 border-t border-slate-200/75 dark:border-slate-800 text-[11px] text-slate-600 dark:text-slate-300 leading-tight">
         100% Real-Time: <strong>BMKG Nowcast &amp; TEWS</strong>, <strong>USGS</strong>, <strong>GDACS</strong>, &amp; <strong>Open-Meteo</strong>.
       </p>
     </section>
   </aside>
 
   <!-- ==================== RIGHT SLIDE-OVER FEATURE INSPECTOR DRAWER ==================== -->
-  <aside id="inspectorDrawer"
-    class="fixed top-[72px] bottom-3 right-3 z-[480] w-[calc(100vw-24px)] sm:w-[365px] flex flex-col bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border border-slate-200/85 dark:border-slate-700/75 rounded-2xl shadow-float dark:shadow-float-dark translate-x-[120%] transition-transform duration-300 ease-out overflow-hidden">
+  <aside id="inspectorDrawer" aria-label="Panel Detail Wilayah dan Peringatan" style="top: var(--ui-top-offset, 72px);"
+    class="fixed bottom-3 right-3 z-[480] w-[calc(100vw-24px)] sm:w-[365px] flex flex-col bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border border-slate-200/85 dark:border-slate-700/75 rounded-2xl shadow-float dark:shadow-float-dark translate-x-[120%] transition-transform duration-300 ease-out overflow-hidden">
     <div class="flex items-center justify-between px-4 py-3 border-b border-slate-200/80 dark:border-slate-800">
       <div class="flex items-center gap-2 min-w-0">
         <span id="inspectorBadge" class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-sky-100 dark:bg-sky-500/20 text-sky-800 dark:text-sky-300 shrink-0">Cuaca</span>
         <h2 id="inspectorTitle" class="text-sm font-bold text-slate-900 dark:text-white truncate">Detail Wilayah</h2>
       </div>
       <button id="btnCloseInspector" type="button" aria-label="Tutup panel detail"
-        class="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-rose-50 hover:text-rose-600 hover:border-rose-200 dark:hover:bg-rose-950/60 dark:hover:text-rose-300 dark:hover:border-rose-800 shadow-sm transition cursor-pointer shrink-0">
+        class="touch-target p-2 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-rose-50 hover:text-rose-600 hover:border-rose-200 dark:hover:bg-rose-950/60 dark:hover:text-rose-300 dark:hover:border-rose-800 shadow-sm transition cursor-pointer shrink-0">
         <i data-lucide="x" class="w-4 h-4"></i>
       </button>
     </div>
@@ -640,9 +663,9 @@
   </aside>
 
   <!-- ==================== FLOATING MAP CONTROLS (BOTTOM RIGHT) ==================== -->
-  <div id="mapControlsRight" class="fixed bottom-5 right-3 z-[420] flex flex-col items-end gap-2">
+  <div id="mapControlsRight" class="fixed bottom-5 right-3 z-[420] flex flex-col items-end gap-2 transition-all duration-300">
     <!-- Layer & Basemap Popover -->
-    <div id="layerPopover" class="hidden w-64 bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border border-slate-200/85 dark:border-slate-700/80 rounded-2xl p-3.5 shadow-float dark:shadow-float-dark space-y-3 mb-1">
+    <div id="layerPopover" role="dialog" aria-label="Pengaturan Peta Dasar dan Lapisan Data" class="hidden w-64 bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border border-slate-200/85 dark:border-slate-700/80 rounded-2xl p-3.5 shadow-float dark:shadow-float-dark space-y-3 mb-1">
       <div>
         <p class="text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-2">Peta Dasar (Basemap)</p>
         <div class="grid grid-cols-2 gap-1.5">
@@ -686,21 +709,21 @@
 
     <!-- Map Action Button Stack -->
     <div class="flex flex-col gap-1.5 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border border-slate-200/80 dark:border-slate-700/75 rounded-2xl p-1.5 shadow-float dark:shadow-float-dark">
-      <button id="btnLayers" type="button" title="Layer &amp; Basemap"
-        class="p-2.5 rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer">
+      <button id="btnLayers" type="button" aria-label="Pengaturan layer dan peta dasar" aria-expanded="false" aria-controls="layerPopover" title="Layer &amp; Basemap"
+        class="touch-target p-2.5 rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer">
         <i data-lucide="layers" class="w-4 h-4"></i>
       </button>
       <div class="h-px bg-slate-200 dark:bg-slate-700 mx-1"></div>
-      <button id="btnZoomIn" type="button" title="Perbesar peta"
-        class="p-2.5 rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer">
+      <button id="btnZoomIn" type="button" aria-label="Perbesar peta" title="Perbesar peta"
+        class="touch-target p-2.5 rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer">
         <i data-lucide="plus" class="w-4 h-4"></i>
       </button>
-      <button id="btnZoomOut" type="button" title="Perkecil peta"
-        class="p-2.5 rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer">
+      <button id="btnZoomOut" type="button" aria-label="Perkecil peta" title="Perkecil peta"
+        class="touch-target p-2.5 rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer">
         <i data-lucide="minus" class="w-4 h-4"></i>
       </button>
-      <button id="btnResetView" type="button" title="Reset tampilan Jawa Timur"
-        class="p-2.5 rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer">
+      <button id="btnResetView" type="button" aria-label="Reset tampilan peta Jawa Timur" title="Reset tampilan Jawa Timur"
+        class="touch-target p-2.5 rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer">
         <i data-lucide="maximize-2" class="w-4 h-4"></i>
       </button>
     </div>
@@ -745,7 +768,7 @@
         </div>
 
         <button id="btnCloseDashboard" type="button" aria-label="Tutup dashboard grafik"
-          class="p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition cursor-pointer">
+          class="touch-target p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition cursor-pointer">
           <i data-lucide="chevron-down" class="w-5 h-5"></i>
         </button>
       </div>
@@ -787,7 +810,7 @@
   </section>
 
   <!-- ==================== CUSTOM TOAST CONTAINER ==================== -->
-  <div id="toastContainer" class="fixed top-20 left-1/2 -translate-x-1/2 z-[600] pointer-events-none flex flex-col items-center gap-2 w-[90vw] max-w-md"></div>
+  <div id="toastContainer" role="status" aria-live="polite" aria-atomic="true" class="fixed top-20 left-1/2 -translate-x-1/2 z-[600] pointer-events-none flex flex-col items-center gap-2 w-[90vw] max-w-md"></div>
 
   <!-- Leaflet.js Script -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
@@ -1301,6 +1324,8 @@
       map.on('click', () => {
         document.getElementById('layerPopover').classList.add('hidden');
         document.getElementById('autoSyncPopover').classList.add('hidden');
+        document.getElementById('btnLayers')?.setAttribute('aria-expanded', 'false');
+        document.getElementById('btnAutoSyncMenu')?.setAttribute('aria-expanded', 'false');
       });
 
       map.on('zoomend', () => {
@@ -2170,12 +2195,14 @@
             // Fokus kejadian 14 hari terakhir agar relevan secara operasional
             if (Date.now() - dtMs > 14 * 24 * 3600 * 1000) return;
 
-            const tsunamiPot = String(g.Potensi || '').toLowerCase().includes('berpotensi tsunami');
+            const potensiLower = String(g.Potensi || '').toLowerCase();
+            const tsunamiPot = potensiLower.includes('berpotensi tsunami') && !potensiLower.includes('tidak berpotensi tsunami');
             let severity = 'Waspada';
             if (tsunamiPot || mag >= 6.0) severity = 'Awas';
             else if (mag >= 4.8 || (g.Dirasakan && g.Dirasakan !== '-')) severity = 'Siaga';
 
             const shakemapUrl = g.Shakemap ? `https://data.bmkg.go.id/DataMKG/TEWS/${g.Shakemap}` : null;
+            const dirasakanClean = g.Dirasakan && g.Dirasakan !== '-' ? String(g.Dirasakan).trim() : '';
             const id = `bmkg-${dtMs}-${mag.toFixed(1)}-${lat.toFixed(2)}-${lng.toFixed(2)}`;
 
             collected.push({
@@ -2190,13 +2217,13 @@
               radiusKm: Math.max(15, Math.round(mag * 8)),
               timestampMs: dtMs,
               timeLabel: `${g.Tanggal || ''} ${g.Jam || ''}`.trim() || formatWibDateTime(new Date(dtMs)),
-              summary: `Kedalaman ${g.Kedalaman || '—'} • ${g.Potensi || 'Gempa tektonik di sekitar Jawa Timur'}${g.Dirasakan && g.Dirasakan !== '-' ? ` • Dirasakan: ${g.Dirasakan}` : ''}.`,
+              summary: `Kedalaman ${g.Kedalaman || '—'} • ${g.Potensi || 'Gempa tektonik di sekitar Jawa Timur'}${dirasakanClean ? ` • Dirasakan: ${dirasakanClean}` : ''}.`,
               advice: tsunamiPot
                 ? 'PERINGATAN TSUNAMI: Segera menjauh dari pantai dan menuju tempat tinggi mengikuti arahan BPBD setempat.'
                 : 'Tetap tenang, periksa struktur bangunan sekitar, dan waspadai potensi gempa susulan.',
               shakemapUrl,
               externalUrl: 'https://warning.bmkg.go.id/',
-              metrics: { mag, depth: g.Kedalaman || '—', dirasakan: g.Dirasakan || '—' }
+              metrics: { mag, depth: g.Kedalaman || '—', potensi: g.Potensi || '', dirasakan: dirasakanClean }
             });
           });
         } catch (err) {
@@ -2732,7 +2759,41 @@
     }
 
     function deduplicateSeismicEvents(bmkgList, usgsList, gdacsList) {
-      const merged = [...bmkgList];
+      const severityRank = { Awas: 0, Siaga: 1, Waspada: 2 };
+      const merged = [];
+
+      // Gabungkan gempa BMKG yang sama (dari autogempa, gempaterkini, gempadirasakan) menjadi 1 kartu terlengkap
+      bmkgList.forEach((item) => {
+        const existing = merged.find((m) =>
+          Math.abs((m.timestampMs || 0) - (item.timestampMs || 0)) < 180000 &&
+          haversineKm(m.lat, m.lng, item.lat, item.lng) < 80
+        );
+
+        if (!existing) {
+          merged.push({ ...item, metrics: { ...(item.metrics || {}) } });
+          return;
+        }
+
+        if ((severityRank[item.severity] ?? 9) < (severityRank[existing.severity] ?? 9)) {
+          existing.severity = item.severity;
+        }
+        if (!existing.shakemapUrl && item.shakemapUrl) {
+          existing.shakemapUrl = item.shakemapUrl;
+        }
+        const bestPotensi = existing.metrics?.potensi || item.metrics?.potensi || 'Gempa tektonik di sekitar Jawa Timur';
+        const bestDirasakan = (item.metrics?.dirasakan && item.metrics.dirasakan.length > (existing.metrics?.dirasakan || '').length)
+          ? item.metrics.dirasakan
+          : (existing.metrics?.dirasakan || '');
+        const bestDepth = existing.metrics?.depth !== '—' ? existing.metrics?.depth : (item.metrics?.depth || '—');
+
+        existing.metrics = {
+          ...(existing.metrics || {}),
+          depth: bestDepth,
+          potensi: bestPotensi,
+          dirasakan: bestDirasakan
+        };
+        existing.summary = `Kedalaman ${bestDepth} • ${bestPotensi}${bestDirasakan ? ` • Dirasakan: ${bestDirasakan}` : ''}.`;
+      });
 
       usgsList.forEach((u) => {
         const isDup = merged.some((m) =>
@@ -3028,11 +3089,16 @@
       const now = Date.now();
       const remDis = Math.max(0, state.autoSync.nextDisasterSyncMs - now);
       const remWea = Math.max(0, state.autoSync.nextWeatherSyncMs - now);
+      const isSyncingNow = state.autoSync.isSyncingDisaster || state.autoSync.isSyncingWeather;
 
       if (countdownEl) countdownEl.textContent = formatMmSs(remDis);
-      if (dotEl) dotEl.className = 'w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0';
+      if (dotEl) {
+        dotEl.className = isSyncingNow
+          ? 'w-2 h-2 rounded-full bg-amber-500 animate-pulse shrink-0'
+          : 'w-2 h-2 rounded-full bg-emerald-500 shrink-0';
+      }
       if (btnEl) {
-        btnEl.className = 'flex items-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-semibold bg-emerald-50/90 dark:bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-500/30 hover:bg-emerald-100 dark:hover:bg-emerald-500/25 transition cursor-pointer';
+        btnEl.className = 'touch-target flex items-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-semibold bg-emerald-50/90 dark:bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-500/30 hover:bg-emerald-100 dark:hover:bg-emerald-500/25 transition cursor-pointer';
       }
       if (nextDisEl) nextDisEl.textContent = formatMmSs(remDis);
       if (nextWeaEl) nextWeaEl.textContent = formatMmSs(remWea);
@@ -3352,19 +3418,30 @@
       const isAwas = top.severity === 'Awas';
       const isSiaga = top.severity === 'Siaga';
 
-      if (state.earlyWarningMinimized) {
+      // Cek ruang tengah yang tersedia agar banner tidak pernah bertabrakan dengan panel kiri/kanan
+      const isWide = window.innerWidth >= 640;
+      const usedLeft = isWide && state.leftPanelOpen ? 404 : 12;
+      const usedRight = isWide && state.inspectorOpen ? 390 : 12;
+      const availableCenterWidth = window.innerWidth - usedLeft - usedRight;
+      const forceCompactBySpace = isWide && availableCenterWidth < 430;
+
+      if (state.earlyWarningMinimized || forceCompactBySpace) {
         const pillBg = isAwas ? 'bg-red-600' : isSiaga ? 'bg-orange-500' : 'bg-amber-500 text-slate-950';
         const pillText = isAwas || isSiaga ? 'text-white' : 'text-slate-950';
         wrapper.innerHTML = `
-          <button id="btnExpandEw" type="button"
+          <button id="btnExpandEw" type="button" aria-label="Buka ringkasan Early Warning Jawa Timur"
             class="pointer-events-auto inline-flex items-center gap-2 px-3.5 py-2 rounded-full ${pillBg} ${pillText} text-xs font-bold shadow-lg cursor-pointer hover:brightness-110 transition">
             <span class="w-2.5 h-2.5 rounded-full bg-white siren-blink"></span>
             <span>EARLY WARNING JATIM (${alerts.length})</span>
             <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
           </button>`;
         document.getElementById('btnExpandEw').addEventListener('click', () => {
-          state.earlyWarningMinimized = false;
-          renderEarlyWarningBanner();
+          if (forceCompactBySpace) {
+            focusDisasterOnMap(top.id);
+          } else {
+            state.earlyWarningMinimized = false;
+            renderEarlyWarningBanner();
+          }
         });
         refreshIcons();
         return;
@@ -3399,7 +3476,7 @@
               class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-white text-slate-900 hover:bg-slate-100 shadow-sm transition cursor-pointer">
               ${actionBtnText}
             </button>
-            <button id="btnEwMinimize" type="button" title="Perkecil banner peringatan"
+            <button id="btnEwMinimize" type="button" aria-label="Perkecil banner peringatan" title="Perkecil banner peringatan"
               class="p-1.5 rounded-xl bg-black/15 hover:bg-black/25 transition cursor-pointer">
               <i data-lucide="minus" class="w-4 h-4"></i>
             </button>
@@ -3836,10 +3913,19 @@
     async function analyzeRouteWeather() {
       const originId = document.getElementById('routeOrigin').value;
       const destId = document.getElementById('routeDest').value;
+      const inlineErr = document.getElementById('routeInlineError');
 
       if (originId === destId) {
+        if (inlineErr) {
+          inlineErr.textContent = 'Titik berangkat dan tujuan perjalanan tidak boleh sama.';
+          inlineErr.classList.remove('hidden');
+        }
         showToast('Titik berangkat dan tujuan tidak boleh sama.', 'warning');
         return;
+      }
+      if (inlineErr) {
+        inlineErr.textContent = '';
+        inlineErr.classList.add('hidden');
       }
 
       const origin = EAST_JAVA_CITIES.find((c) => c.id === originId);
@@ -4405,12 +4491,47 @@
     // =========================================================================
     // 13. RIGHT SLIDE-OVER FEATURE INSPECTOR (WILAYAH, BENCANA, TITIK RUTE)
     // =========================================================================
+    function syncFloatingLayoutPositions() {
+      const header = document.getElementById('mainHeader');
+      if (header) {
+        const offsetPx = Math.max(72, Math.round(header.getBoundingClientRect().height) + 20);
+        document.documentElement.style.setProperty('--ui-top-offset', `${offsetPx}px`);
+      }
+
+      const coordBar = document.getElementById('bottomCoordBar');
+      const ewWrap = document.getElementById('earlyWarningWrapper');
+      const mapControls = document.getElementById('mapControlsRight');
+
+      if (coordBar) {
+        coordBar.classList.toggle('sm:left-[404px]', state.leftPanelOpen);
+        coordBar.classList.toggle('sm:left-3', !state.leftPanelOpen);
+      }
+
+      if (mapControls) {
+        mapControls.classList.toggle('sm:right-[390px]', state.inspectorOpen);
+        mapControls.classList.toggle('right-3', !state.inspectorOpen);
+        mapControls.classList.toggle('sm:right-3', !state.inspectorOpen);
+      }
+
+      if (ewWrap) {
+        ewWrap.classList.toggle('sm:left-[404px]', state.leftPanelOpen);
+        ewWrap.classList.toggle('sm:left-3', !state.leftPanelOpen);
+        ewWrap.classList.toggle('sm:right-[390px]', state.inspectorOpen);
+        ewWrap.classList.toggle('sm:right-3', !state.inspectorOpen);
+      }
+
+      if (getAllActiveAlerts().length > 0) {
+        renderEarlyWarningBanner();
+      }
+    }
+
     function openInspectorDrawer() {
       state.inspectorOpen = true;
       document.getElementById('inspectorDrawer').classList.remove('translate-x-[120%]');
       if (window.innerWidth < 1024 && state.leftPanelOpen) {
         toggleLeftPanel(false);
       }
+      syncFloatingLayoutPositions();
     }
 
     function closeInspectorDrawer() {
@@ -4423,6 +4544,7 @@
         renderCityMarkersLayer();
         renderCityList();
       }
+      syncFloatingLayoutPositions();
     }
 
     function selectCity(cityId, shouldFly = true) {
@@ -4558,7 +4680,7 @@
 
           <div class="relative">
             <i data-lucide="search" class="w-3.5 h-3.5 text-slate-500 dark:text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-            <input id="districtSearchInput" type="text" value="${escapeHtml(state.districtSearchQuery)}" placeholder="Cari kecamatan di ${escapeHtml(city.name)}..."
+            <input id="districtSearchInput" type="text" aria-label="Cari kecamatan di ${escapeHtml(city.name)}" value="${escapeHtml(state.districtSearchQuery)}" placeholder="Cari kecamatan di ${escapeHtml(city.name)}..."
               class="w-full pl-8 pr-2.5 py-1.5 text-[11px] rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500" />
           </div>
 
@@ -5183,27 +5305,21 @@
 
       document.querySelectorAll('.tab-btn').forEach((btn) => {
         const active = btn.dataset.tab === tabName;
+        btn.setAttribute('aria-selected', String(active));
         btn.className = active
-          ? 'tab-btn flex items-center justify-center gap-1.5 py-2 px-2 rounded-lg text-xs font-semibold transition cursor-pointer bg-white dark:bg-slate-700 text-sky-700 dark:text-sky-300 shadow-sm relative'
-          : 'tab-btn flex items-center justify-center gap-1.5 py-2 px-2 rounded-lg text-xs font-semibold transition cursor-pointer text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white relative';
+          ? 'tab-btn touch-chip flex items-center justify-center gap-1.5 py-2 px-2 rounded-lg text-xs font-semibold transition cursor-pointer bg-white dark:bg-slate-700 text-sky-700 dark:text-sky-300 shadow-sm relative'
+          : 'tab-btn touch-chip flex items-center justify-center gap-1.5 py-2 px-2 rounded-lg text-xs font-semibold transition cursor-pointer text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white relative';
       });
     }
 
     function toggleLeftPanel(forceState) {
       state.leftPanelOpen = typeof forceState === 'boolean' ? forceState : !state.leftPanelOpen;
       const panel = document.getElementById('leftPanel');
-      const coordBar = document.getElementById('bottomCoordBar');
-      const ewWrap = document.getElementById('earlyWarningWrapper');
+      const toggleBtn = document.getElementById('btnToggleLeftPanel');
 
       panel.classList.toggle('-translate-x-[120%]', !state.leftPanelOpen);
-      if (coordBar) {
-        coordBar.classList.toggle('sm:left-[404px]', state.leftPanelOpen);
-        coordBar.classList.toggle('sm:left-3', !state.leftPanelOpen);
-      }
-      if (ewWrap) {
-        ewWrap.classList.toggle('sm:left-[404px]', state.leftPanelOpen);
-        ewWrap.classList.toggle('sm:left-3', !state.leftPanelOpen);
-      }
+      if (toggleBtn) toggleBtn.setAttribute('aria-expanded', String(state.leftPanelOpen));
+      syncFloatingLayoutPositions();
     }
 
     function toggleTheme() {
@@ -5254,7 +5370,10 @@
       document.getElementById('btnLayers').addEventListener('click', (e) => {
         e.stopPropagation();
         document.getElementById('autoSyncPopover').classList.add('hidden');
-        document.getElementById('layerPopover').classList.toggle('hidden');
+        document.getElementById('btnAutoSyncMenu')?.setAttribute('aria-expanded', 'false');
+        const lp = document.getElementById('layerPopover');
+        const isNowOpen = !lp.classList.toggle('hidden');
+        document.getElementById('btnLayers')?.setAttribute('aria-expanded', String(isNowOpen));
       });
 
       document.querySelectorAll('.basemap-btn').forEach((btn) => {
@@ -5366,21 +5485,28 @@
         const tmp = o.value;
         o.value = d.value;
         d.value = tmp;
+        document.getElementById('routeInlineError')?.classList.add('hidden');
+      });
+
+      ['routeOrigin', 'routeDest'].forEach((id) => {
+        document.getElementById(id)?.addEventListener('change', () => {
+          document.getElementById('routeInlineError')?.classList.add('hidden');
+        });
       });
 
       document.querySelectorAll('.dep-preset-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
           const input = document.getElementById('routeDepartureTime');
+          if (!input) return;
           const now = new Date();
-          if (btn.dataset.depPreset === 'now') {
-            input.value = toWibDatetimeLocalValue(now);
-          } else if (btn.dataset.depPreset === 'plus3h') {
-            input.value = toWibDatetimeLocalValue(new Date(now.getTime() + 3 * 3600 * 1000));
+          let target = now;
+          if (btn.dataset.depPreset === 'plus3h') {
+            target = new Date(now.getTime() + 3 * 3600 * 1000);
           } else if (btn.dataset.depPreset === 'tomorrow07') {
-            const tom = new Date(now.getTime() + 24 * 3600 * 1000);
-            const ymd = toWibDatetimeLocalValue(tom).slice(0, 10);
-            input.value = `${ymd}T07:00`;
+            const tomorrowStr = toWibDatetimeLocalValue(new Date(now.getTime() + 24 * 3600 * 1000)).slice(0, 10);
+            target = new Date(`${tomorrowStr}T07:00:00+07:00`);
           }
+          input.value = toWibDatetimeLocalValue(target);
         });
       });
 
@@ -5444,10 +5570,14 @@
       document.getElementById('btnAutoSyncMenu').addEventListener('click', (e) => {
         e.stopPropagation();
         document.getElementById('layerPopover').classList.add('hidden');
-        document.getElementById('autoSyncPopover').classList.toggle('hidden');
+        document.getElementById('btnLayers')?.setAttribute('aria-expanded', 'false');
+        const pop = document.getElementById('autoSyncPopover');
+        const isNowOpen = !pop.classList.toggle('hidden');
+        document.getElementById('btnAutoSyncMenu')?.setAttribute('aria-expanded', String(isNowOpen));
       });
       document.getElementById('btnCloseAutoSyncPopover').addEventListener('click', () => {
         document.getElementById('autoSyncPopover').classList.add('hidden');
+        document.getElementById('btnAutoSyncMenu')?.setAttribute('aria-expanded', 'false');
       });
 
       document.getElementById('toggleAutoSyncEnabled').addEventListener('change', (e) => {
@@ -5518,11 +5648,43 @@
       document.getElementById('btnToggleDashboard').addEventListener('click', () => {
         state.dashboardOpen = !state.dashboardOpen;
         document.getElementById('dashboardDrawer').classList.toggle('translate-y-[120%]', !state.dashboardOpen);
+        document.getElementById('btnToggleDashboard')?.setAttribute('aria-expanded', String(state.dashboardOpen));
         if (state.dashboardOpen) renderCharts();
       });
       document.getElementById('btnCloseDashboard').addEventListener('click', () => {
         state.dashboardOpen = false;
         document.getElementById('dashboardDrawer').classList.add('translate-y-[120%]');
+        document.getElementById('btnToggleDashboard')?.setAttribute('aria-expanded', 'false');
+      });
+
+      // Dukungan keyboard Escape untuk menutup popover/drawer aktif secara berurutan
+      document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape') return;
+        const layerPop = document.getElementById('layerPopover');
+        const syncPop = document.getElementById('autoSyncPopover');
+        if (layerPop && !layerPop.classList.contains('hidden')) {
+          layerPop.classList.add('hidden');
+          document.getElementById('btnLayers')?.setAttribute('aria-expanded', 'false');
+          return;
+        }
+        if (syncPop && !syncPop.classList.contains('hidden')) {
+          syncPop.classList.add('hidden');
+          document.getElementById('btnAutoSyncMenu')?.setAttribute('aria-expanded', 'false');
+          return;
+        }
+        if (state.dashboardOpen) {
+          state.dashboardOpen = false;
+          document.getElementById('dashboardDrawer').classList.add('translate-y-[120%]');
+          document.getElementById('btnToggleDashboard')?.setAttribute('aria-expanded', 'false');
+          return;
+        }
+        if (state.inspectorOpen) {
+          closeInspectorDrawer();
+        }
+      });
+
+      window.addEventListener('resize', () => {
+        syncFloatingLayoutPositions();
       });
 
       document.getElementById('btnChartScopeJatim').addEventListener('click', () => {
@@ -5559,6 +5721,12 @@
 
       if (window.innerWidth < 768) {
         toggleLeftPanel(false);
+      }
+
+      syncFloatingLayoutPositions();
+      const mainHeaderEl = document.getElementById('mainHeader');
+      if (typeof ResizeObserver !== 'undefined' && mainHeaderEl) {
+        new ResizeObserver(() => syncFloatingLayoutPositions()).observe(mainHeaderEl);
       }
 
       loadEastJavaBoundaries();
