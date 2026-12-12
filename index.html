@@ -620,7 +620,7 @@
         <!-- Strict East Java Radius Info -->
         <div class="flex items-center gap-1.5 px-2 py-1 rounded-lg bg-sky-50/90 dark:bg-sky-950/40 border border-sky-200/70 dark:border-sky-800/50 text-[10px] text-sky-900 dark:text-sky-200">
           <i data-lucide="radar" class="w-3.5 h-3.5 text-sky-600 dark:text-sky-400 shrink-0"></i>
-          <span>Filter Ketat: <strong>Daratan Jawa Timur + Perairan ±100 km</strong></span>
+          <span>Filter Ketat: <strong>Jatim + Perairan ±100 km</strong> • Aktif ≤24 jam</span>
         </div>
 
         <!-- Source Category Filter -->
@@ -886,6 +886,12 @@
       maxLng: 115.00
     };
 
+    // Batas masa aktif peringatan (auto-expired agar kejadian lama tidak terus tampil)
+    const SEISMIC_ALERT_TTL_MS = 24 * 3600 * 1000;        // Daftar & peta: maks 24 jam
+    const SEISMIC_BANNER_TTL_MS = 6 * 3600 * 1000;        // Banner Early Warning: maks 6 jam (12 jam jika Awas)
+    const SEISMIC_BANNER_AWAS_TTL_MS = 12 * 3600 * 1000;
+    const WEATHER_ALERT_TTL_MS = 3 * 3600 * 1000;         // Cuaca ekstrem Open-Meteo: maks 3 jam
+
     // Koreksi durasi perjalanan +10% agar estimasi ETA lebih realistis di lapangan
     const ROUTE_DURATION_CORRECTION = 1.10;
 
@@ -905,13 +911,40 @@
     let liveExtremeWeatherAlerts = [];
     const seenAlertIds = new Set();
 
+    function isAlertStillActive(alert, nowMs = Date.now()) {
+      if (!alert) return false;
+      if (alert.expiresMs && !isNaN(alert.expiresMs) && nowMs > alert.expiresMs) {
+        return false;
+      }
+      const ageMs = nowMs - (alert.timestampMs || nowMs);
+      if (alert.category === 'seismic') {
+        return ageMs <= SEISMIC_ALERT_TTL_MS;
+      }
+      if (alert.source === 'BMKG Nowcast') {
+        return ageMs <= 6 * 3600 * 1000;
+      }
+      return ageMs <= WEATHER_ALERT_TTL_MS;
+    }
+
+    function isAlertEligibleForBanner(alert, nowMs = Date.now()) {
+      if (!isAlertStillActive(alert, nowMs)) return false;
+      if (alert.category === 'seismic') {
+        const maxBannerAge = alert.severity === 'Awas' ? SEISMIC_BANNER_AWAS_TTL_MS : SEISMIC_BANNER_TTL_MS;
+        return (nowMs - (alert.timestampMs || nowMs)) <= maxBannerAge;
+      }
+      return true;
+    }
+
     function getAllActiveAlerts() {
+      const nowMs = Date.now();
       const severityRank = { Awas: 0, Siaga: 1, Waspada: 2 };
-      return [...liveSeismicDisasters, ...liveBmkgWeatherAlerts, ...liveExtremeWeatherAlerts].sort((a, b) => {
-        const diff = (severityRank[a.severity] ?? 9) - (severityRank[b.severity] ?? 9);
-        if (diff !== 0) return diff;
-        return (b.timestampMs || 0) - (a.timestampMs || 0);
-      });
+      return [...liveSeismicDisasters, ...liveBmkgWeatherAlerts, ...liveExtremeWeatherAlerts]
+        .filter((a) => isAlertStillActive(a, nowMs))
+        .sort((a, b) => {
+          const diff = (severityRank[a.severity] ?? 9) - (severityRank[b.severity] ?? 9);
+          if (diff !== 0) return diff;
+          return (b.timestampMs || 0) - (a.timestampMs || 0);
+        });
     }
 
     // =========================================================================
@@ -1441,11 +1474,12 @@
       layerGroups.boundaries.clearLayers();
       if (!state.layers.boundaries || !eastJavaBoundaryGeoJson) return;
 
-      const isDarkVisual = state.theme === 'dark' || state.basemap === 'dark' || state.basemap === 'satellite';
+      // Warna garis batas selalu mengikuti kecerahan basemap peta (bukan tema UI) agar tetap kontras
+      const isDarkBasemap = state.basemap === 'dark' || state.basemap === 'satellite';
       const strokeColor = state.basemap === 'satellite'
         ? '#38bdf8'
-        : isDarkVisual
-          ? '#94a3b8'
+        : isDarkBasemap
+          ? '#cbd5e1'
           : '#334155';
 
       const geoLayer = L.geoJSON(eastJavaBoundaryGeoJson, {
@@ -1453,7 +1487,7 @@
           const matchedCity = matchCityFromFeatureProps(feature.properties);
           const isSelected = matchedCity && matchedCity.id === state.selectedCityId;
           const hasDistrictPolygons = isSelected && state.layers.districts && hasLoadedDistrictPolygons(state.selectedCityId);
-          let fillColor = isDarkVisual ? '#1e293b' : '#94a3b8';
+          let fillColor = isDarkBasemap ? '#1e293b' : '#94a3b8';
           let fillOpacity = 0.08;
 
           if (matchedCity) {
@@ -1828,12 +1862,13 @@
       const entry = districtCacheByCity.get(state.selectedCityId);
       if (!city || !entry) return;
 
-      const isDarkVisual = state.theme === 'dark' || state.basemap === 'dark' || state.basemap === 'satellite';
+      // Kontras garis batas kecamatan ditentukan oleh basemap peta, bukan mode terang/gelap panel UI
+      const isDarkBasemap = state.basemap === 'dark' || state.basemap === 'satellite';
       const defaultStroke = state.basemap === 'satellite'
         ? '#7dd3fc'
-        : isDarkVisual
-          ? '#cbd5e1'
-          : '#334155';
+        : isDarkBasemap
+          ? '#e2e8f0'
+          : '#1e293b';
 
       entry.districts.forEach((dist) => {
         if (!Array.isArray(dist.polygons) || dist.polygons.length === 0) return;
@@ -1844,8 +1879,8 @@
         const baseStyle = {
           pane: 'districtBoundaryPane',
           color: isSel ? '#0284c7' : defaultStroke,
-          weight: isSel ? 2.6 : 1.15,
-          opacity: isSel ? 1 : 0.85,
+          weight: isSel ? 2.8 : 1.35,
+          opacity: isSel ? 1 : 0.88,
           fillColor: r.loaded ? meta.hex : '#94a3b8',
           fillOpacity: isSel ? 0.38 : 0.22
         };
@@ -2261,8 +2296,8 @@
 
             const mag = parseFloat(g.Magnitude) || 0;
             const dtMs = g.DateTime ? new Date(g.DateTime).getTime() : Date.now();
-            // Fokus kejadian 14 hari terakhir agar relevan secara operasional
-            if (Date.now() - dtMs > 14 * 24 * 3600 * 1000) return;
+            // Batasi kejadian aktif hanya 24 jam terakhir agar gempa lama tidak terus tampil
+            if (Date.now() - dtMs > SEISMIC_ALERT_TTL_MS) return;
 
             const potensiLower = String(g.Potensi || '').toLowerCase();
             const tsunamiPot = potensiLower.includes('berpotensi tsunami') && !potensiLower.includes('tidak berpotensi tsunami');
@@ -2733,6 +2768,7 @@
               expandingCount: parsedAreas.expandingAreas.length || (arcgisData?.meluasCount || 0),
               isFullRelease: useRichText,
               timestampMs: isNaN(effectiveMs) ? Date.now() : effectiveMs,
+              expiresMs: (useRichText && richTextObj.expiresMs) ? richTextObj.expiresMs : (expiresMs || 0),
               issuedLabel: (useRichText && richTextObj.issuedLabel) || formatWibDateTime(new Date(isNaN(effectiveMs) ? Date.now() : effectiveMs)),
               timeLabel: validUntilLabel,
               summary: finalSummary,
@@ -2761,6 +2797,7 @@
             expandingCount: parsedAreas.expandingAreas.length || (richTextObj.meluasCount || 0),
             isFullRelease: true,
             timestampMs: richTextObj.effectiveMs || Date.now(),
+            expiresMs: richTextObj.expiresMs || 0,
             issuedLabel: richTextObj.issuedLabel || formatWibDateTime(new Date()),
             timeLabel: richTextObj.validUntil || formatWibDateTime(new Date()),
             summary: richTextObj.fullText,
@@ -2781,7 +2818,7 @@
 
     async function fetchUsgsEastJava() {
       try {
-        const startIso = new Date(Date.now() - 14 * 24 * 3600 * 1000).toISOString();
+        const startIso = new Date(Date.now() - SEISMIC_ALERT_TTL_MS).toISOString();
         const url = `https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=${encodeURIComponent(startIso)}&minlatitude=${JATIM_STRICT_BOUNDS.minLat}&maxlatitude=${JATIM_STRICT_BOUNDS.maxLat}&minlongitude=${JATIM_STRICT_BOUNDS.minLng}&maxlongitude=${JATIM_STRICT_BOUNDS.maxLng}&minmagnitude=2.5&orderby=time`;
         const res = await fetch(url);
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -2826,7 +2863,7 @@
 
     async function fetchGdacsEastJava() {
       try {
-        const fromDate = new Date(Date.now() - 14 * 24 * 3600 * 1000).toISOString().slice(0, 10);
+        const fromDate = new Date(Date.now() - SEISMIC_ALERT_TTL_MS).toISOString().slice(0, 10);
         const toDate = new Date().toISOString().slice(0, 10);
         const url = `https://www.gdacs.org/gdacsapi/api/events/geteventlist/SEARCH?eventlist=EQ,TC,FL,VO,DR&fromdate=${fromDate}&todate=${toDate}&alertlevel=Green;Orange;Red`;
         const data = await fetchWithCorsFallback(url, false);
@@ -2844,6 +2881,7 @@
           const level = String(p.alertlevel || 'Green');
           const severity = level === 'Red' ? 'Awas' : level === 'Orange' ? 'Siaga' : 'Waspada';
           const dtMs = p.fromdate ? new Date(p.fromdate).getTime() : Date.now();
+          if (isNaN(dtMs) || Date.now() - dtMs > SEISMIC_ALERT_TTL_MS) return;
           const typeMap = { EQ: 'Gempa Bumi', TC: 'Siklon Tropis', FL: 'Banjir', VO: 'Aktivitas Vulkanik', DR: 'Kekeringan' };
           const jenis = typeMap[p.eventtype] || 'Bencana Alam';
 
@@ -2921,8 +2959,8 @@
 
       gdacsList.forEach((g) => {
         const isDup = merged.some((m) =>
-          Math.abs((m.timestampMs || 0) - (g.timestampMs || 0)) < 300000 &&
-          haversineKm(m.lat, m.lng, g.lat, g.lng) < 80
+          Math.abs((m.timestampMs || 0) - (g.timestampMs || 0)) < 12 * 3600 * 1000 &&
+          haversineKm(m.lat, m.lng, g.lat, g.lng) < 120
         );
         if (!isDup) merged.push(g);
       });
@@ -3527,7 +3565,8 @@
       const wrapper = document.getElementById('earlyWarningWrapper');
       if (!wrapper) return;
 
-      const alerts = getAllActiveAlerts();
+      // Banner Early Warning hanya menampilkan peringatan yang benar-benar masih segar/berlaku
+      const alerts = getAllActiveAlerts().filter((a) => isAlertEligibleForBanner(a));
       if (alerts.length === 0) {
         wrapper.innerHTML = '';
         return;
