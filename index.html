@@ -967,6 +967,7 @@
       searchQuery: '',
       leftPanelOpen: true,
       inspectorOpen: false,
+      inspectorMode: null, // 'city' | 'district' | 'disaster' | 'waypoint'
       dashboardOpen: false,
       earlyWarningMinimized: false,
       chartScope: 'jatim',
@@ -4688,6 +4689,28 @@
       document.getElementById('btnClearRoute').classList.add('hidden');
       renderEmptyRoutePrompt();
       renderCityMarkersLayer();
+
+      // Tutup panel detail otomatis apabila sebelumnya sedang membuka titik ruas (KM) rute
+      if (state.inspectorOpen && state.inspectorMode === 'waypoint') {
+        closeInspectorDrawer(false);
+      }
+
+      // Kembalikan tampilan peta ke seluruh Jawa Timur kecuali sedang fokus drill-down wilayah
+      if (map && state.selectedCityId === null && state.selectedDistrictId === null) {
+        map.flyTo(JATIM_CENTER, JATIM_ZOOM, { duration: 0.7 });
+      }
+
+      // Kembalikan cakupan grafik ke Se-Jawa Timur apabila sebelumnya menampilkan grafik rute
+      if (state.chartScope === 'route') {
+        state.chartScope = 'jatim';
+        const btnJatim = document.getElementById('btnChartScopeJatim');
+        const btnRoute = document.getElementById('btnChartScopeRoute');
+        if (btnJatim && btnRoute) {
+          btnJatim.className = 'px-2.5 py-1 rounded-lg bg-white dark:bg-slate-700 text-sky-700 dark:text-sky-300 shadow-sm cursor-pointer transition';
+          btnRoute.className = 'px-2.5 py-1 rounded-lg text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white cursor-pointer transition';
+        }
+      }
+
       if (state.dashboardOpen) renderCharts();
     }
 
@@ -4728,8 +4751,9 @@
       }
     }
 
-    function openInspectorDrawer() {
+    function openInspectorDrawer(mode = null) {
       state.inspectorOpen = true;
+      state.inspectorMode = mode;
       document.getElementById('inspectorDrawer').classList.remove('translate-x-[120%]');
       if (window.innerWidth < 1024 && state.leftPanelOpen) {
         toggleLeftPanel(false);
@@ -4737,15 +4761,22 @@
       syncFloatingLayoutPositions();
     }
 
-    function closeInspectorDrawer() {
+    function closeInspectorDrawer(shouldResetView = true) {
+      const resetView = shouldResetView !== false;
+      const wasRegionSelected = state.selectedCityId !== null || state.selectedDistrictId !== null;
       state.inspectorOpen = false;
+      state.inspectorMode = null;
       document.getElementById('inspectorDrawer').classList.add('translate-x-[120%]');
-      if (state.selectedCityId !== null || state.selectedDistrictId !== null) {
+      if (wasRegionSelected) {
         state.selectedCityId = null;
         clearDistrictDrilldown();
         renderBoundariesLayer();
         renderCityMarkersLayer();
         renderCityList();
+        // Otomatis kembalikan kamera peta ke tampilan penuh Jawa Timur saat panel wilayah ditutup
+        if (resetView && map) {
+          map.flyTo(JATIM_CENTER, JATIM_ZOOM, { duration: 0.7 });
+        }
       }
       syncFloatingLayoutPositions();
     }
@@ -5023,7 +5054,7 @@
         showToast(`${city.name} dipilih sebagai tujuan perjalanan.`, 'info');
       });
 
-      openInspectorDrawer();
+      openInspectorDrawer('city');
       renderInspectorHourlyChart(live);
       renderDistrictListInInspector(city);
     }
@@ -5105,7 +5136,7 @@
         openCityInspector(city);
       });
 
-      openInspectorDrawer();
+      openInspectorDrawer('district');
       renderInspectorHourlyChart(district.weather);
       refreshIcons();
     }
@@ -5334,7 +5365,7 @@
         });
       }
 
-      openInspectorDrawer();
+      openInspectorDrawer('disaster');
       refreshIcons();
     }
 
@@ -5383,7 +5414,7 @@
           </div>` : ''}
       `;
 
-      openInspectorDrawer();
+      openInspectorDrawer('waypoint');
     }
 
     // =========================================================================
